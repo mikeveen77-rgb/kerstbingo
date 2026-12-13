@@ -631,9 +631,9 @@ const PICO_SING=`<svg viewBox="0 0 260 280" aria-hidden="true"><g transform="tra
 const SP_SCOPES="user-modify-playback-state user-read-playback-state user-read-private";
 const spRedirect=()=>location.origin+location.pathname.replace(/index\.html$/,"").replace(/([^/])$/,"$1/");
 const spHostOK=()=>/netlify\.app$|github\.io$|^localhost$/.test(location.hostname);
-const SP_CID="415d1291334e4f43b771f1124629b79d";
+const SP_CID="126e357f1c9d40a0b1ff6979cf9cadbf";
 let SPC=load("kb-sp",{});SPC.uris=SPC.uris||{};
-if(!SPC.v3){if(SPC.cid!==SP_CID){SPC.rt=null;SPC.at=null}SPC.cid=SP_CID;SPC.v3=1;localStorage.setItem("kb-sp",JSON.stringify(SPC))}
+if(SPC.v!==4){if(SPC.cid!==SP_CID){SPC.rt=null;SPC.at=null}SPC.cid=SP_CID;SPC.v=4;localStorage.setItem("kb-sp",JSON.stringify(SPC))}
 const spSave=()=>save("kb-sp",SPC);
 const spOn=()=>!!SPC.rt;
 const b64url=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
