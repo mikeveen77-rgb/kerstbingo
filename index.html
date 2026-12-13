@@ -629,7 +629,7 @@ const PICO_SING=`<svg viewBox="0 0 260 280" aria-hidden="true"><g transform="tra
 
 /* ===== Spotify (alleen de spelleider; via de officiële Web API met PKCE) ===== */
 const SP_SCOPES="user-modify-playback-state user-read-playback-state";
-const spRedirect=()=>location.origin+location.pathname;
+const spRedirect=()=>location.origin+location.pathname.replace(/index\.html$/,"").replace(/([^/])$/,"$1/");
 const spHostOK=()=>/netlify\.app$|github\.io$|^localhost$/.test(location.hostname);
 let SPC=load("kb-sp",{});SPC.uris=SPC.uris||{};
 const spSave=()=>save("kb-sp",SPC);
