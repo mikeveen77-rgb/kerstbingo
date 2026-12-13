@@ -916,7 +916,7 @@ function drawClaims(){
 function paneSpelen(){
  const p=$("#pane"),cur=L.pos>=0?L.order[L.pos]:null;
  const yt=s=>"https://www.youtube.com/results?search_query="+encodeURIComponent(SONGS[s][0]+" "+SONGS[s][1]);
- p.innerHTML=`<div class="now">
+ p.innerHTML=`<div style="margin-bottom:18px">${spBox()}</div><div class="now">
  <div class="stage">${cur==null?`<div class="t">Klaar voor de start</div><div class="a">Druk op “Volgend nummer” om te beginnen.</div>`:
   `<span class="tag">${SONGS[cur][2]==="m"?"Meezinger":"Kerstnummer"} · ${SONGS[cur][3]}</span><div class="n">Nummer ${L.pos+1} van 40</div><div class="t">${esc(SONGS[cur][0])}</div><div class="a">${esc(SONGS[cur][1])}</div><a href="${yt(cur)}" target="_blank" rel="noopener" style="color:#fff;margin-top:10px;font-size:14px">Zoek op YouTube ↗</a>${spOn()?`<div class="spn">Spotify: ${esc(SPC.uris[spKey(SONGS[cur][0],SONGS[cur][1])]?.n||"wordt gezocht…")} · <a href="#" id="sppick" style="color:#fff">ander nummer kiezen</a></div>`:""}`}
   <div class="bar"><i id="bar"></i></div><div class="small" id="secs" style="margin-top:8px;opacity:.9">Speel elk nummer ongeveer 30 seconden.</div></div>
@@ -924,7 +924,6 @@ function paneSpelen(){
   <div class="row"><button id="next" ${L.pos>=39?"disabled":""}>Volgend nummer</button><button class="ghost" id="prev" ${L.pos<0?"disabled":""}>Vorige</button>${spOn()&&cur!=null?`<button class="ghost" id="spcur">▶ Speel op Spotify</button>`:""}</div>
   <div><h3>Ronde</h3><div class="seg">${ROUNDS.map((r,i)=>`<button data-r="${i}" aria-pressed="${i===L.round}">${i+1}. ${r}</button>`).join("")}</div></div>
   <div><h3>Spanningsmeter</h3><div id="meter"></div></div>
-  ${spBox()}
  </div></div>
  <div class="extras" id="extras"></div>
  <h2 style="margin-top:36px">Afspeellijst</h2>
