@@ -666,6 +666,7 @@ async function spApi(path,opt={},again){
 }
 const spKey=(t,a)=>(t+"|"+a).toLowerCase();
 let spErr="";
+function spShowErr(t){SPC.lastErr=t;spSave();const e=document.getElementById("sperr");if(e){e.textContent=t;e.style.display=t?"":"none"}}
 async function spWhy(r){let t="";try{t=await r.text();try{const j=JSON.parse(t);t=j.error?.message||j.error_description||j.error||t}catch(e){}}catch(e){}return `${r.status}${t?": "+String(t).slice(0,160):""}`}
 async function spTest(){
  const out=[],el=document.getElementById("sptest");if(el)el.textContent="Bezig met testen…";
@@ -700,7 +701,7 @@ let spBusy=false;
 async function spPlay(t,a){
  if(!spOn())return false;
  try{
-  const f=await spFind(t,a);if(!f){toast(spErr?`Spotify-zoeken mislukt (${spErr})`:`Niet gevonden op Spotify: ${t}`);return false}
+  const f=await spFind(t,a);if(!f){if(spErr)spShowErr("Zoeken mislukt: "+spErr);toast(spErr?"Spotify: zoeken mislukt, zie het groene vak":`Niet gevonden op Spotify: ${t}`);return false}
   const body=JSON.stringify({uris:[f.u]});
   let r=await spApi("/me/player/play",{method:"PUT",body});
   if(r.status===404){
@@ -708,8 +709,8 @@ async function spPlay(t,a){
    if(!dev){toast("Open eerst Spotify op je laptop, telefoon of speaker");return false}
    r=await spApi("/me/player/play?device_id="+encodeURIComponent(dev.id),{method:"PUT",body});
   }
-  if(r.status===403){toast("Spotify-afspelen geweigerd ("+await spWhy(r)+")");return false}
-  if(!r.ok){toast("Spotify-afspelen mislukt ("+await spWhy(r)+")");return false}
+  if(!r.ok){const w=await spWhy(r);spShowErr("Afspelen mislukt: "+w);toast("Spotify: afspelen mislukt, zie het groene vak");return false}
+  spShowErr("");
   return true;
  }catch(e){toast(e.message);return false}
 }
@@ -717,7 +718,7 @@ const spPause=()=>spOn()&&spApi("/me/player/pause",{method:"PUT"}).catch(()=>{})
 const spResume=()=>spOn()&&spApi("/me/player/play",{method:"PUT"}).catch(()=>{});
 function spBox(){
  if(!spHostOK())return `<div class="spbox"><h3>Spotify</h3><p class="small" style="margin:0">Spotify werkt alleen in de online versie (GitHub Pages of Netlify), niet hier.</p></div>`;
- if(spOn())return `<div class="spbox"><h3>✓ Verbonden met Spotify</h3><div class="row" style="gap:8px"><label class="row small" style="gap:6px"><input type="checkbox" id="spauto" style="width:20px;min-height:20px" ${SPC.auto!==false?"checked":""}>Automatisch afspelen</label><label class="row small" style="gap:6px"><input type="checkbox" id="sp30" style="width:20px;min-height:20px" ${SPC.p30?"checked":""}>Na 30 seconden pauzeren</label></div><div class="row" style="margin-top:8px">${sm("sppause","Pauze")}${sm("spres","Verder")}${sm("sptst","Test verbinding")}${sm("spout","Ontkoppelen")}</div><div id="sptest" class="small" style="margin-top:8px"></div></div>`;
+ if(spOn())return `<div class="spbox"><h3>✓ Verbonden met Spotify</h3><div class="row" style="gap:8px"><label class="row small" style="gap:6px"><input type="checkbox" id="spauto" style="width:20px;min-height:20px" ${SPC.auto!==false?"checked":""}>Automatisch afspelen</label><label class="row small" style="gap:6px"><input type="checkbox" id="sp30" style="width:20px;min-height:20px" ${SPC.p30?"checked":""}>Na 30 seconden pauzeren</label></div><div class="row" style="margin-top:8px">${sm("sppause","Pauze")}${sm("spres","Verder")}${sm("sptst","Test verbinding")}${sm("spout","Ontkoppelen")}</div><div id="sperr" class="small" style="margin-top:8px;color:#ffb3bd;white-space:normal;word-break:break-word;${SPC.lastErr?"":"display:none"}">${esc(SPC.lastErr||"")}</div><div id="sptest" class="small" style="margin-top:8px;white-space:normal;word-break:break-word"></div></div>`;
  return `<div class="spbox"><h3>Spotify koppelen</h3><p class="small" style="margin:0 0 6px">Eenmalig instellen (Spotify Premium nodig):</p><ol class="small"><li>Ga op je laptop naar <b>developer.spotify.com/dashboard</b> en log in.</li><li>Klik <b>Create app</b>. Naam: Kerstbingo. Vink <b>Web API</b> aan.</li><li>Redirect URI: <b>${esc(spRedirect())}</b></li><li>Kopieer de <b>Client ID</b> en plak hem hieronder.</li></ol><div class="row" style="gap:8px;flex-wrap:nowrap"><input id="spcid" placeholder="Client ID" autocomplete="off" value="${esc(SPC.cid||"")}" style="flex:1"><button id="splog" style="flex:none">Verbinden</button></div><p class="small muted" style="margin:6px 0 0">Zet Spotify open op het apparaat dat de muziek afspeelt.</p></div>`;
 }
 function spWire(redraw){
