@@ -444,6 +444,7 @@ L.qstate=L.qstate||Array(5).fill("todo");
 L.jokersSent=L.jokersSent||false;
 if(!Array.isArray(L.jokSet)){L.jokSet=[];}
 L.extra=L.extra||{};
+L.pex=L.pex||{};
 if(L.jokSq){for(const k in L.jokSq)L.extra[k]=[L.jokSq[k]];delete L.jokSq}
 L.bonus=L.bonus||{};
 L.claims=L.claims||[];
@@ -509,12 +510,15 @@ function broadcast(){
  room.emit("live",liveState()).catch(e=>{if(e?.code==="not_permitted")toast("Alleen de eigenaar van de app kan live sturen")});
 }
 function collect(){
- let est=false,ui=false;
+ let est=false,ui=false,exChg=false;
  const seen={};
  peers.forEach(p=>{const pr=p.presence||{},c=pr.card;if(!(isCard(c)&&pr.code===CODES[c]))return;seen[c]=pr;
   const a=pr.a||{};for(let q=0;q<5;q++){const v=a["q"+q];if(typeof v==="string"&&v.length<20&&num(v)!=null&&L.guess[c][q]!==v){L.guess[c][q]=v;est=true}}
   const y=pr.y;if(L.yr&&L.yr.ph==="open"&&y&&y.id===L.yr.id&&Number.isFinite(y.v)&&L.yr.ans[c]!==y.v){L.yr.ans[c]=y.v;ui=true}
   const aw=pr.away;if(aw&&typeof aw==="object"){const m=L.away[c]=L.away[c]||{};for(const k in aw){const v=Math.round(+aw[k]);if(/^(q[0-4]|y\d+)$/.test(k)&&Number.isFinite(v)&&v>(m[k]||0)&&v<86400){m[k]=v;ui=true;est=true;toast(`🔍 Kaart ${c+1} · ${name(c)} verliet de app tijdens de vraag (${v} seconden)`)}}}
+  if(Array.isArray(pr.ex)){const al=allowed(c),v=[...new Set(pr.ex.filter(i=>Number.isInteger(i)&&i>=0&&i<25&&i!==12))].slice(0,al),k=JSON.stringify(v);
+   if(L.pex[c]!==k){L.pex[c]=k;const cur=L.extra[c]||[],nw=v.filter(i=>!cur.includes(i));L.extra[c]=[...new Set([...cur,...v])].slice(0,Math.max(al,v.length));ui=true;exChg=true;
+    nw.forEach(i=>{const so=layout(c)[i];toast(`🃏 Kaart ${c+1} · ${name(c)} zette een extra vakje in: ${so!=null?SONGS[so][0]:"?"}`)})}}
   const Q=L.qz.st;if(Q&&Q.ph!=="reveal"&&pr.buzz===Q.id&&!Q.order.includes(c)){Q.order.push(c);ui=true;if(Q.ph==="open"){Q.ph="judge";Q.cur=c;spPause();beep();toast(`🔔 Kaart ${c+1} · ${name(c)} drukte als eerste!`)}}
   const ct=pr.claim;if(Number.isFinite(ct)&&L.ack[c]!==ct&&!L.claims.some(x=>x.c===c&&x.ct===ct)){L.claims=L.claims.filter(x=>x.c!==c);L.claims.push({c,ct,rt:Date.now()});ui=true;beep();toast(`Ho ho ho! Kaart ${c+1} · ${name(c)}`)}
  });
@@ -522,7 +526,7 @@ function collect(){
  L.claims=L.claims.filter(x=>!seen[x.c]||seen[x.c].claim===x.ct);
  if(L.claims.length!==before)ui=true;
  if(est||ui){saveL();broadcast()}
- if(location.hash==="#spelleider"&&unlocked){if(ui){drawClaims();if(tab==="spelen")drawExtras();if(tab==="quiz")drawQuiz()}if(est&&tab==="schatten")refreshEst()}
+ if(location.hash==="#spelleider"&&unlocked){if(ui){drawClaims();if(tab==="spelen")drawExtras();if(tab==="quiz")drawQuiz();if(exChg&&tab==="controle")paneControle()}if(est&&tab==="schatten")refreshEst()}
 }
 /* Buiten claude.ai: live via een openbare MQTT-server (geen account nodig) */
 const GAME="392f096318b83732";
@@ -777,9 +781,9 @@ function spWire(redraw){
 let PS=null,jMode=false,liveKey="";
 function pushPresence(){
  if(!room)return;
- if(myCard==null){room.presence({card:null,code:null,a:null,y:null,claim:null,away:null,buzz:null}).catch(()=>{});return}
+ if(myCard==null){room.presence({card:null,code:null,a:null,y:null,claim:null,away:null,buzz:null,ex:null}).catch(()=>{});return}
  const a={};Object.entries(PS.a||{}).forEach(([k,v])=>a["q"+k]=v);
- room.presence({card:myCard,code:CODES[myCard],a,y:PS.yr||null,claim:PS.claim||null,away:PS.away||null,buzz:PS.buzz||null}).catch(()=>{});
+ room.presence({card:myCard,code:CODES[myCard],a,y:PS.yr||null,claim:PS.claim||null,away:PS.away||null,buzz:PS.buzz||null,ex:PS.extra.length?PS.extra:null}).catch(()=>{});
 }
 const savePS=()=>save("kb-k-"+CODES[myCard],PS);
 function openQ(){
@@ -814,7 +818,7 @@ function drawCard(){
  $("#pcard").innerHTML=cardHtml(c,lay.map((s,i)=>s==null?FREE:`<button class="sq${ex.has(i)?" jok":PS.on[i]?" on":""}" data-i="${i}" aria-pressed="${!!PS.on[i]}"><span>${esc(SONGS[s][0])}</span></button>`).join(""),`<div class="foot"><span>Middenvak is gratis</span><span>${ex.size?`${ex.size} extra vakje${ex.size>1?"s":""} ingezet`:""}</span></div>`);
  $("#pcard").querySelectorAll("button.sq").forEach(b=>b.onclick=()=>{
   const i=+b.dataset.i;
-  if(jMode){if(ex.has(i))return;PS.extra.push(i);PS.on[i]=true;jMode=false;savePS();toast("Extra vakje ingezet");drawCard();return}
+  if(jMode){if(ex.has(i))return;PS.extra.push(i);PS.on[i]=true;jMode=false;savePS();pushPresence();toast("Extra vakje ingezet");drawCard();return}
   if(ex.has(i)){toast("Hier staat een extra vakje");return}
   PS.on[i]=!PS.on[i];savePS();drawCard();
  });
@@ -991,8 +995,8 @@ function paneSpelen(){
   if(spOn()&&SPC.auto!==false){const s=L.order[L.pos];spPlay(SONGS[s][0],SONGS[s][1]).then(ok=>{if(ok&&tab==="spelen"&&L.order[L.pos]===s)paneSpelen()})}};
  $("#prev").onclick=()=>{L.pos--;L.started=0;saveL();broadcast();stopTimer();paneSpelen()};
  p.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{L.round=+b.dataset.r;saveL();broadcast();viewLeader()});
- $("#reset").onclick=()=>ask("Terug naar het begin? Alle gedraaide nummers, bonussen en meldingen worden gewist.",()=>{L.pos=-1;L.round=0;L.extra={};L.bonus={};L.claims=[];L.started=0;L.yr=null;L.sing=null;L.away={};saveL();broadcast();stopTimer();viewLeader()});
- $("#shuf").onclick=()=>ask("Een nieuwe willekeurige volgorde maken en opnieuw beginnen?",()=>{const a=[...L.order];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}L.order=a;L.pos=-1;L.round=0;L.extra={};L.bonus={};L.claims=[];L.started=0;saveL();broadcast();stopTimer();viewLeader()});
+ $("#reset").onclick=()=>ask("Terug naar het begin? Alle gedraaide nummers, bonussen en meldingen worden gewist.",()=>{L.pos=-1;L.round=0;L.extra={};L.pex={};L.bonus={};L.claims=[];L.started=0;L.yr=null;L.sing=null;L.away={};saveL();broadcast();stopTimer();viewLeader()});
+ $("#shuf").onclick=()=>ask("Een nieuwe willekeurige volgorde maken en opnieuw beginnen?",()=>{const a=[...L.order];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}L.order=a;L.pos=-1;L.round=0;L.extra={};L.pex={};L.bonus={};L.claims=[];L.started=0;saveL();broadcast();stopTimer();viewLeader()});
  drawMeter();drawExtras();spWire(paneSpelen);
  p.querySelectorAll("[data-sp]").forEach(b=>b.onclick=()=>{const s=+b.dataset.sp;spPlay(SONGS[s][0],SONGS[s][1])});
  const sc=$("#spcur");if(sc)sc.onclick=()=>spPlay(SONGS[cur][0],SONGS[cur][1]).then(ok=>{if(ok)paneSpelen()});
@@ -1178,7 +1182,7 @@ function paneControle(){
  <div><div class="verdict ${ok?"yes":""}">${ok?`Ho ho ho! Geldig voor ronde ${L.round+1}: ${ROUNDS[L.round].toLowerCase()}.`:`Nog geen ${ROUNDS[L.round].toLowerCase()} op deze kaart.`}</div>
  <div class="stat"><div><b class="num">${lines}</b><span>volle rijen</span></div><div><b class="num">${CARDS[c].filter(s=>P.has(s)).length}/24</b><span>gedraaid op de kaart</span></div><div><b class="num">${need(on,L.round)}</b><span>nog nodig</span></div></div>
  <p class="small muted">Groen is gedraaid, grijs nog niet, goud is een joker of bonusvakje. Rijen tellen horizontaal, verticaal en diagonaal; het middenvak is gratis.</p>
- ${al?`<p class="goldt">Deze speler mag ${al} extra vakje${al>1?"s":""} inzetten (${hasJoker(c)?"joker":""}${hasJoker(c)&&L.bonus[c]?" + ":""}${L.bonus[c]?`${L.bonus[c]} bonus`:""}). Tik op de vakjes die de speler heeft gekozen. Ingezet: ${ex.length} van ${al}.</p>`:""}</div></div>`;
+ ${al?`<p class="goldt">Deze speler mag ${al} extra vakje${al>1?"s":""} inzetten (${hasJoker(c)?"joker":""}${hasJoker(c)&&L.bonus[c]?" + ":""}${L.bonus[c]?`${L.bonus[c]} bonus`:""}). Wat de speler op zijn telefoon inzet, verschijnt hier vanzelf in goud. Je kunt een vakje ook zelf aantikken. Ingezet: ${ex.length} van ${al}.</p>`:""}</div></div>`;
  $("#cc").onchange=e=>{checkCard=+e.target.value;paneControle()};
  if(al)p.querySelectorAll("button.sq").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,a=L.extra[c]||[];
   if(a.includes(i))L.extra[c]=a.filter(x=>x!==i);else if(a.length<al)L.extra[c]=[...a,i];else{toast("Alle extra vakjes zijn al ingezet");return}
@@ -1200,7 +1204,7 @@ function paneSpelers(){
  $("#npgo").onclick=()=>{const n=Math.round(+$("#npn").value);if(!(n>=2&&n<=30)){toast("Kies 2 tot 30 spelers");return}
   ask(`Nieuwe kaarten en codes maken voor ${n} spelers? Alle oude links werken dan niet meer en het spel begint opnieuw (namen blijven staan).`,()=>{
    L.gkey=newKey(n);setGame(L.gkey);fitL();
-   L.pos=-1;L.round=0;L.started=0;L.extra={};L.bonus={};L.claims=[];L.ack={};L.jokSet=[];L.away={};L.yr=null;L.sing=null;L.fx=null;
+   L.pos=-1;L.round=0;L.started=0;L.extra={};L.pex={};L.bonus={};L.claims=[];L.ack={};L.jokSet=[];L.away={};L.yr=null;L.sing=null;L.fx=null;
    L.guess=Array.from({length:NP},()=>Array(5).fill(""));L.qstate=L.qs.map(()=>"todo");L.live={q:-1,phase:"idle"};
    L.qz.st=null;L.qz.pts={};L.qz.done=[];L.qz.given=false;
    saveL();broadcast();viewLeader();toast(`Klaar: ${n} kaarten en codes`)})};
