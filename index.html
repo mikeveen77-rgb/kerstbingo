@@ -470,7 +470,7 @@ L.yr=L.yr||null;
 L.sing=L.sing||null;
 L.away=L.away||{};
 L.custom=Array.isArray(L.custom)?L.custom:[];
-L.qz=L.qz&&Array.isArray(L.qz.songs)?L.qz:{songs:QZDEF.map(x=>[...x]),pts:{},st:null,done:[]};L.qz.done=L.qz.done||[];L.qz.af=Array.isArray(L.qz.af)?L.qz.af:AFDEF.map(x=>[...x]);L.qz.doneAf=L.qz.doneAf||[];L.qz.sec=L.qz.sec||10;
+L.qz=L.qz&&Array.isArray(L.qz.songs)?L.qz:{songs:QZDEF.map(x=>[...x]),pts:{},st:null,done:[]};L.qz.done=L.qz.done||[];L.qz.af=Array.isArray(L.qz.af)?L.qz.af:AFDEF.map(x=>[...x]);L.qz.doneAf=L.qz.doneAf||[];L.qz.sec=L.qz.sec||10;L.qz.st=null;
 L.started=L.started||0;
 const saveL=()=>save("kb-leider",L);
 let tab=load("kb-tab","spelen"),unlocked=sessionStorage.getItem("kb-pin")==="ok",timer=null,checkCard=0,curQ=Math.max(0,L.live.q),hideNums=false;
@@ -981,8 +981,9 @@ function viewLeader(){
   $("#pf").onsubmit=e=>{e.preventDefault();if($("#pin").value===PIN){unlocked=true;sessionStorage.setItem("kb-pin","ok");collect();viewLeader();broadcast()}else toast("Verkeerde pincode")};
   $("#pin").focus();return;
  }
+ if(tab==="quiz")tab="spelen";
  if(L.jokersSent&&!L.jokSet.length){L.jokSet=scores().top;L.jokersSent=false;saveL()}
- const T=[["spelen","Afspelen"],["schatten","Schattingsronde"],["quiz","Maak het af!"],["controle","Kaart controleren"],["spelers","Spelers & codes"],["regels","Regels & prijzen"],["print","Printen"]];
+ const T=[["spelen","Afspelen"],["schatten","Schattingsronde"],["controle","Kaart controleren"],["spelers","Spelers & codes"],["regels","Regels & prijzen"],["print","Printen"]];
  app.innerHTML=`<div class="lhead"><div class="row" style="gap:14px">${ROBI_FACE(64)}<div><div class="muted small">Spelleider</div><h1>Regiekamer</h1></div></div><div class="row"><a class="small" href="#scherm" target="_blank" rel="noopener">Tv-scherm openen ↗</a><span class="chip on"><span>Ronde ${L.round+1}: ${ROUNDS[L.round]}</span></span></div></div>
  <div class="claims" id="claims"></div>
  <nav class="tabs" role="tablist">${T.map(([k,l])=>`<button role="tab" data-t="${k}" aria-selected="${tab===k}">${l}</button>`).join("")}</nav><section id="pane"></section>`;
