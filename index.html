@@ -284,6 +284,13 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
 .spbox h3{margin:0 0 6px;color:#3ddc77}
 .spbox ol{margin:6px 0;padding-left:20px}
 .spn{font-size:13px;opacity:.85;margin-top:6px}
+.tipfx{position:fixed;left:50%;bottom:6vh;transform:translateX(-50%);z-index:9998;width:min(92vw,1100px);display:grid;grid-template-columns:auto 1fr;gap:3vw;align-items:center;background:#fff;color:#161a45;border-radius:32px;padding:3vh 3vw;box-shadow:0 14px 0 #0003,0 30px 60px #0006;animation:tipin 15s ease forwards}
+.tipfx .rb{width:min(18vw,170px)}
+.tipfx .k{font:800 clamp(18px,2vw,28px)/1 "Bricolage Grotesque",sans-serif;color:#c8243a;text-transform:uppercase;letter-spacing:.04em}
+.tipfx .ti{font:800 clamp(22px,2.6vw,38px)/1.1 "Bricolage Grotesque",sans-serif;margin:1vh 0 0}
+.tipfx .tx{font:600 clamp(22px,2.4vw,36px)/1.3 Figtree,sans-serif;margin-top:1.4vh}
+@keyframes tipin{0%{opacity:0;transform:translate(-50%,40px)}5%{opacity:1;transform:translate(-50%,0)}92%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,20px)}}
+@media(prefers-reduced-motion:reduce){.tipfx{animation:none}}
 @media(prefers-reduced-motion:reduce){body::before,.bob,.bob2,.wave,.blink,.note,.twinkle{animation:none!important}.note{opacity:1}}
 @media print{body::before{display:none}.card .head .face{display:none}}
 
@@ -394,6 +401,7 @@ const QDEF=[
  {t:"Hoeveel lampjes hangen er in de beroemde kerstboom van het Rockefeller Center in New York?",a:50000,u:"lampjes",x:"Zo’n 50.000 ledlampjes aan ongeveer 8 kilometer snoer, met een Swarovski-ster in de top."},
  {t:"Hoe hoog was de hoogste gekapte kerstboom ooit, in meters?",a:67,u:"meter",x:"Een Douglasspar van 67,4 meter, in 1950 bij een winkelcentrum in Seattle (Guinness World Records)."}
 ];
+const TIPS=["Pas op 1 januari 2021, ruim 36 jaar na de release, stond dit nummer voor het eerst op nummer 1 in Engeland.", "Pas in december 2019, 25 jaar na de release, bereikte dit nummer voor het eerst de nummer-1-positie in Amerika.", "Bob Geldof en Midge Ure schreven het om geld op te halen voor de hongersnood in Ethiopië. Alle sterren namen het op één dag op.", "Dit was in 1974 de kerst-nummer-1 in Engeland. Zanger Les Gray zingt het met een flinke knipoog naar Elvis.", "Slade nam dit kerstnummer op in de zomer van 1973, in New York. Het werd dat jaar de kerst-nummer-1 in Engeland.", "Shakin' Stevens had hiermee de kerst-nummer-1 van 1985 in Engeland.", "Chris Rea kreeg het idee toen hij met zijn vrouw in de file stond, op weg naar huis voor de kerst.", "In 1987 bleef dit nummer in Engeland steken op nummer 2, achter ‘Always on My Mind’ van de Pet Shop Boys.", "Paul McCartney speelde alle instrumenten van dit nummer zelf in.", "Het kinderkoor dat je hoort, is het Harlem Community Choir uit New York.", "Dit was een losse kerstsingle: het staat niet op een gewoon studioalbum van Elton John.", "In 1973 streden Wizzard en Slade om de kerst-nummer-1. Slade won, Wizzard strandde op nummer 4.", "Brenda Lee was pas 13 toen ze dit opnam. In 2023, 65 jaar later, stond het voor het eerst op nummer 1 in Amerika.", "Bobby Helms was eigenlijk countryzanger. Het bekende gitaarloopje is van sessiegitarist Hank Garland.", "Volgens Guinness World Records is dit de best verkochte single ooit: naar schatting meer dan 50 miljoen exemplaren.", "Dit sneeuwliedje werd in juli 1945 geschreven, in Hollywood, tijdens een hittegolf.", "Het nummer is al uit 1951, geschreven door Meredith Willson. Michael Bublé zette het op zijn album ‘Christmas’ uit 2011.", "José Feliciano schreef het in 1970, toen hij heimwee had naar Puerto Rico.", "Bruce Springsteen nam deze versie live op, tijdens een concert in december 1975.", "Met dit nummer had Boney M. de kerst-nummer-1 van 1978 in Engeland.", "Iedereen kent dit nummer van de kerstreclame van Coca-Cola met de verlichte vrachtwagens.", "Ariana Grande bracht dit in 2014 uit. Sindsdien duikt het elke december weer op in de hitlijsten.", "Kelly Clarkson schreef dit samen met Greg Kurstin, in de stijl van de grote ‘wall of sound’ uit de jaren zestig.", "Roger Taylor en Brian May schreven het. Het is de enige kerstsingle die Queen ooit uitbracht.", "Een van de bekendste Nederlandstalige kerstliedjes, gezongen door André Hazes.", "Het lied werd voor het eerst gezongen op kerstavond 1818 in Oberndorf, bij Salzburg. Volgens het verhaal op gitaar, omdat het orgel kapot was.", "Zoutelande is een dorp aan de Zeeuwse kust. Geike Arnaert is een Belgische zangeres, eerder van de band Hooverphonic.", "Het nummer heet officieel ‘Het is een nacht… (Levensecht)’ en was de grote doorbraak van Guus Meeuwis.", "Claudia de Breij is naast zangeres ook cabaretier en presentator.", "Een van de laatste grote hits van André Hazes. Hij overleed in 2004.", "Een van de bekendste levensliederen van André Hazes en een vaste waarde in de Top 2000.", "Een echte Frans Bauer-meezinger. Probeer maar eens níet mee te klappen!", "Dit nummer werd gemaakt voor een reclame van de Postbank en werd daarna een nummer-1-hit.", "Een vaste topper in de Top 2000 van NPO Radio 2.", "Dit werd het lijflied van de Oranje-fans tijdens het EK voetbal van 2008.", "In het stadion van de Boston Red Sox zingt het hele publiek dit al sinds de jaren negentig mee.", "Dit was de enige nummer-1-hit van ABBA in Amerika.", "Dit nummer begon als B-kant. Dj's draaiden het zo vaak dat het de echte hit werd.", "Bij de release kwam het in Engeland maar tot nummer 9. Nu is het een van de bekendste nummers van Queen.", "Ruim dertig jaar later werd het opnieuw een grote hit, toen Ramses Shaffy het met Alderliefste zong."];
 const ROUNDS=["1 rij","2 rijen","Volle kaart"];
 
 /* ===== Hulp ===== */
@@ -445,6 +453,7 @@ L.jokersSent=L.jokersSent||false;
 if(!Array.isArray(L.jokSet)){L.jokSet=[];}
 L.extra=L.extra||{};
 L.pex=L.pex||{};
+L.tips=L.tips||{};
 if(L.jokSq){for(const k in L.jokSq)L.extra[k]=[L.jokSq[k]];delete L.jokSq}
 L.bonus=L.bonus||{};
 L.claims=L.claims||[];
@@ -496,7 +505,7 @@ function liveState(){
   sing:L.sing?{id:L.sing.id,ph:L.sing.ph,win:L.sing.win??null}:null,
   fx:L.fx&&Date.now()-L.fx.id<15000?L.fx:null,
   quiz:L.qz.st?{id:L.qz.st.id,i:L.qz.st.i,n:L.qz.songs.length,ph:L.qz.st.ph,cur:L.qz.st.cur,order:L.qz.st.order,out:L.qz.st.out,win:L.qz.st.win,ti:L.qz.st.ph==="reveal"?L.qz.songs[L.qz.st.i][0]:"",ar:L.qz.st.ph==="reveal"?L.qz.songs[L.qz.st.i][1]:""}:null,
-  qpts:L.qz.pts,g:GKEY,np:NP,
+  qpts:L.qz.pts,g:GKEY,np:NP,tip:L.tip&&Date.now()-L.tip.id<20000?L.tip:null,
   ack:L.ack,claims:L.claims.map(x=>x.c),close:closeList,
   names:L.names.map(s=>String(s||"").slice(0,24))};
 }
@@ -644,6 +653,14 @@ const FUN=[
 const PICO_W=`<svg viewBox="0 0 200 260" aria-hidden="true">${PICO}</svg>`;
 const MOVES=[["m-bounce","Springen"],["m-tilt","Wiebelen"],["m-dance","Dansen"],["m-shake","Trillen"],["m-fly","Invliegen"]];
 let cx={t:"",c:"robi",m:"m-bounce"};
+let tipSeen=0;
+function showTip(t){
+ if(!t||t.id===tipSeen||Date.now()+offset-t.id>20000)return;tipSeen=t.id;
+ document.querySelector(".tipfx")?.remove();
+ const el=document.createElement("div");el.className="tipfx";el.setAttribute("role","status");
+ el.innerHTML=`<div class="rb">${ROBI_FACE(170)}</div><div><div class="k">💡 Wist je dat…</div>${t.ti?`<div class="ti">${esc(t.ti)}${t.ar?` <span style="opacity:.6">– ${esc(t.ar)}</span>`:""}</div>`:""}<div class="tx">${esc(t.t)}</div></div>`;
+ document.body.appendChild(el);setTimeout(()=>el.remove(),15000);
+}
 let fxSeen=load("kb-fxs",0);
 function funFx(f){
  const own=typeof f?.t==="string";
@@ -913,6 +930,7 @@ const nm=(d,c)=>(d.names?.[c]||"").trim()||`Speler ${c+1}`;
 function drawTV(){
  if(lastLive?.sing?.ph==="open")singFx(lastLive.sing.id);
  if(lastLive?.fx)funFx(lastLive.fx);
+ if(lastLive?.tip)showTip(lastLive.tip);
  const el=$("#tv");if(!el)return;
  const d=lastLive;
  let mid;
@@ -1067,6 +1085,8 @@ function drawExtras(){
  const bon=Object.entries(L.bonus).filter(([,n])=>n>0);
  const foc=document.activeElement?.id,selS=document.activeElement?.selectionStart;
  el.innerHTML=`<div class="xbox ${Y?"act":""}">${yh}</div><div class="xbox ${S?"act":""}">${sh}</div>
+ <div class="xbox"><h3>💡 Weetje</h3>${cur==null?`<p class="small muted">Speel eerst een nummer.</p>`:`<p class="small muted" style="margin:0 0 6px">Over “${esc(SONGS[cur][0])}”. Pas de tekst gerust aan.</p><textarea id="tipt" rows="3" maxlength="300" style="width:100%;min-height:80px;padding:9px 12px;border-radius:10px;border:1px solid #ffffff2e;background:var(--deep);color:var(--ink);font:inherit">${esc(L.tips[cur]??TIPS[cur]??"")}</textarea>
+  <div class="row" style="margin-top:8px"><button id="tipgo">Stuur naar tv</button><label class="row small" style="gap:6px"><input type="checkbox" id="tipti" style="width:20px;min-height:20px" ${L.tipNoTitle?"":"checked"}>Met titel</label></div>`}</div>
  <div class="xbox"><h3>Verrassing!</h3><p class="small muted">Een willekeurig grappig filmpje met Robi of Pico op de tv en alle telefoons.</p><button id="fxgo">Verrassing!</button>${L.fx?` <span class="small muted">Laatste: ${esc(L.fx.t!=null?"Eigen verrassing":FUN[L.fx.k]?.n||"")}</span>`:""}</div>
  <div class="xbox"><h3>Eigen verrassing</h3><p class="small muted">Typ je eigen tekst. Robi of Pico zegt het op de tv en alle telefoons.</p>
   <input id="cxt" maxlength="140" autocomplete="off" placeholder="Bijv. Wie heeft vorig jaar de kerstboom omgegooid?" value="${esc(cx.t)}">
@@ -1087,7 +1107,11 @@ function drawExtras(){
  on("fxgo",()=>{let k;do{k=Math.floor(Math.random()*FUN.length)}while(L.fx&&k===L.fx.k&&FUN.length>1);
   const j=k===1?((L.fxj??-1)+1)%JOKES.length:undefined;if(j!=null)L.fxj=j;
   L.fx={id:Date.now(),k,j};upd();funFx({id:0,k,j})});
- if(foc){const e=$("#"+foc);if(e&&e.tagName==="INPUT"){e.focus();try{e.setSelectionRange(selS,selS)}catch(x){}}}
+ if(foc){const e=$("#"+foc);if(e&&(e.tagName==="INPUT"||e.tagName==="TEXTAREA")){e.focus();try{e.setSelectionRange(selS,selS)}catch(x){}}}
+ const tt=$("#tipt");if(tt)tt.oninput=()=>{L.tips[cur]=tt.value;saveL()};
+ const tc=$("#tipti");if(tc)tc.onchange=()=>{L.tipNoTitle=!tc.checked;saveL()};
+ on("tipgo",()=>{const t=(L.tips[cur]??TIPS[cur]??"").trim();if(!t){toast("Typ eerst een weetje");return}
+  L.tip={id:Date.now(),t,ti:L.tipNoTitle?"":SONGS[cur][0],ar:L.tipNoTitle?"":SONGS[cur][1]};saveL();broadcast();toast("Weetje staat op de tv")});
  const ct=$("#cxt");ct.oninput=()=>{cx.t=ct.value};
  $("#cxc").onchange=e=>{cx.c=e.target.value};$("#cxm").onchange=e=>{cx.m=e.target.value};
  const sendOwn=o=>{L.fx={id:Date.now(),t:o.t,c:o.c,m:o.m};upd();funFx({id:0,t:o.t,c:o.c,m:o.m})};
