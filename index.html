@@ -393,6 +393,7 @@ function resolveCode(raw){
  return null;
 }
 const newKey=n=>{const s=Math.floor(Math.random()*32768);return B32[s>>10&31]+B32[s>>5&31]+B32[s&31]+B32[n]};
+const AFDEF=[["Jingle Bells","Frank Sinatra"],["Hey Jude","The Beatles"],["Bohemian Rhapsody","Queen"],["De vlieger","André Hazes"],["Ik leef niet meer voor jou","Marco Borsato"]];
 const QZDEF=[["Santa Baby","Eartha Kitt"],["Blue Christmas","Elvis Presley"],["Mistletoe","Justin Bieber"],["Sleigh Ride","The Ronettes"],["Brabant","Guus Meeuwis"]];
 const QDEF=[
  {t:"Hoeveel echte kerstbomen worden er elk jaar in Nederland verkocht?",a:2500000,u:"kerstbomen",x:"Kwekers schatten 2,5 tot 3 miljoen per jaar; zo’n 60 tot 70% gaat de week na Sinterklaas de deur uit."},
@@ -462,7 +463,7 @@ L.yr=L.yr||null;
 L.sing=L.sing||null;
 L.away=L.away||{};
 L.custom=Array.isArray(L.custom)?L.custom:[];
-L.qz=L.qz&&Array.isArray(L.qz.songs)?L.qz:{songs:QZDEF.map(x=>[...x]),pts:{},st:null,done:[]};L.qz.done=L.qz.done||[];
+L.qz=L.qz&&Array.isArray(L.qz.songs)?L.qz:{songs:QZDEF.map(x=>[...x]),pts:{},st:null,done:[]};L.qz.done=L.qz.done||[];L.qz.af=Array.isArray(L.qz.af)?L.qz.af:AFDEF.map(x=>[...x]);L.qz.doneAf=L.qz.doneAf||[];L.qz.sec=L.qz.sec||10;
 L.started=L.started||0;
 const saveL=()=>save("kb-leider",L);
 let tab=load("kb-tab","spelen"),unlocked=sessionStorage.getItem("kb-pin")==="ok",timer=null,checkCard=0,curQ=Math.max(0,L.live.q),hideNums=false;
@@ -504,7 +505,7 @@ function liveState(){
   yr:L.yr?{id:L.yr.id,ph:L.yr.ph,y:L.yr.ph==="reveal"?L.yr.y:null,win:L.yr.ph==="reveal"?yrWinners():[],cnt:Object.keys(L.yr.ans).length}:null,
   sing:L.sing?{id:L.sing.id,ph:L.sing.ph,win:L.sing.win??null}:null,
   fx:L.fx&&Date.now()-L.fx.id<15000?L.fx:null,
-  quiz:L.qz.st?{id:L.qz.st.id,i:L.qz.st.i,n:L.qz.songs.length,ph:L.qz.st.ph,cur:L.qz.st.cur,order:L.qz.st.order,out:L.qz.st.out,win:L.qz.st.win,ti:L.qz.st.ph==="reveal"?L.qz.songs[L.qz.st.i][0]:"",ar:L.qz.st.ph==="reveal"?L.qz.songs[L.qz.st.i][1]:""}:null,
+  quiz:L.qz.st?{id:L.qz.st.id,i:L.qz.st.i,mode:L.qz.st.mode||"tt",until:L.qz.st.until||0,n:qzList(L.qz.st).length,ph:L.qz.st.ph,cur:L.qz.st.cur,order:L.qz.st.order,out:L.qz.st.out,win:L.qz.st.win,ti:L.qz.st.ph==="reveal"?qzSong(L.qz.st)[0]:"",ar:L.qz.st.ph==="reveal"?qzSong(L.qz.st)[1]:""}:null,
   qpts:L.qz.pts,g:GKEY,np:NP,tip:L.tip&&Date.now()-L.tip.id<20000?L.tip:null,
   ack:L.ack,claims:L.claims.map(x=>x.c),close:closeList,
   names:L.names.map(s=>String(s||"").slice(0,24))};
@@ -528,7 +529,7 @@ function collect(){
   if(Array.isArray(pr.ex)){const al=allowed(c),v=[...new Set(pr.ex.filter(i=>Number.isInteger(i)&&i>=0&&i<25&&i!==12))].slice(0,al),k=JSON.stringify(v);
    if(L.pex[c]!==k){L.pex[c]=k;const cur=L.extra[c]||[],nw=v.filter(i=>!cur.includes(i));L.extra[c]=[...new Set([...cur,...v])].slice(0,Math.max(al,v.length));ui=true;exChg=true;
     nw.forEach(i=>{const so=layout(c)[i];toast(`🃏 Kaart ${c+1} · ${name(c)} zette een extra vakje in: ${so!=null?SONGS[so][0]:"?"}`)})}}
-  const Q=L.qz.st;if(Q&&Q.ph!=="reveal"&&pr.buzz===Q.id&&!Q.order.includes(c)){Q.order.push(c);ui=true;if(Q.ph==="open"){Q.ph="judge";Q.cur=c;spPause();beep();toast(`🔔 Kaart ${c+1} · ${name(c)} drukte als eerste!`)}}
+  const Q=L.qz.st;if(Q&&(Q.ph==="open"||Q.ph==="judge")&&pr.buzz===Q.id&&!Q.order.includes(c)){Q.order.push(c);ui=true;if(Q.ph==="open"){Q.ph="judge";Q.cur=c;spPause();beep();toast(`🔔 Kaart ${c+1} · ${name(c)} drukte als eerste!`)}}
   const ct=pr.claim;if(Number.isFinite(ct)&&L.ack[c]!==ct&&!L.claims.some(x=>x.c===c&&x.ct===ct)){L.claims=L.claims.filter(x=>x.c!==c);L.claims.push({c,ct,rt:Date.now()});ui=true;beep();toast(`Ho ho ho! Kaart ${c+1} · ${name(c)}`)}
  });
  const before=L.claims.length;
@@ -885,12 +886,14 @@ function renderLive(){
  if(Z){
   const me=myCard,pressed=PS.buzz===Z.id,pos=Z.order.indexOf(me);
   let body;
-  if(Z.ph==="reveal")body=`<div class="meta">Het was</div><div class="big">${esc(Z.ti)}</div><div class="meta">${esc(Z.ar)}</div><p style="margin:10px 0 0">${Z.win!=null?(Z.win===me?"<b>Jij had hem goed! +1 punt</b>":`Goed geraden door <b>${esc(nm(d,Z.win))}</b>`):"Niemand had hem goed"}</p>`;
+  const af=Z.mode==="af";
+  if(Z.ph==="play")body=`<div class="big">Luister goed…</div><p style="margin:6px 0 0">Zodra de muziek stopt, mag je drukken. Wie het eerst drukt, zingt verder!</p>`;
+  else if(Z.ph==="reveal")body=`<div class="meta">Het was</div><div class="big">${esc(Z.ti)}</div><div class="meta">${esc(Z.ar)}</div><p style="margin:10px 0 0">${Z.win!=null?(Z.win===me?"<b>Jij had hem goed! +1 punt</b>":`Goed geraden door <b>${esc(nm(d,Z.win))}</b>`):"Niemand had hem goed"}</p>`;
   else if(Z.out.includes(me))body=`<p style="margin:0">Helaas, niet goed. Wacht op het volgende nummer.</p>`;
-  else if(Z.cur===me)body=`<div class="big">Jij was eerst!</div><p style="margin:6px 0 0">Zeg de <b>titel</b> en de <b>artiest</b> hardop.</p>`;
+  else if(Z.cur===me)body=af?`<div class="big">Jij was eerst!</div><p style="margin:6px 0 0">Zing het liedje <b>verder</b>!</p>`:`<div class="big">Jij was eerst!</div><p style="margin:6px 0 0">Zeg de <b>titel</b> en de <b>artiest</b> hardop.</p>`;
   else if(pressed)body=`<p style="margin:0">Je hebt gedrukt${pos>=0?`: je bent nummer <b>${pos+1}</b> in de rij`:""}.</p>${Z.cur!=null?`<p class="meta" style="margin:6px 0 0">${esc(nm(d,Z.cur))} mag nu raden.</p>`:""}`;
-  else body=`${Z.cur!=null?`<p class="meta" style="margin:0">${esc(nm(d,Z.cur))} mag nu raden. Weet jij het ook? Druk dan toch, je komt in de rij.</p>`:""}<button class="buzz" id="qbz">Ik weet het!</button>`;
-  parts.push(`<div class="live"><h3>Muziekquiz · nummer ${Z.i+1} van ${Z.n}</h3>${body}</div>`);
+  else body=`${Z.cur!=null?`<p class="meta" style="margin:0">${esc(nm(d,Z.cur))} mag nu raden. Weet jij het ook? Druk dan toch, je komt in de rij.</p>`:""}<button class="buzz" id="qbz">${af?"Ik zing verder!":"Ik weet het!"}</button>`;
+  parts.push(`<div class="live"><h3>${af?"Maak het af!":"Muziekquiz"} · nummer ${Z.i+1} van ${Z.n}</h3>${body}</div>`);
  }
  if(d.sing?.ph==="open")parts.push(`<div class="sing"><div class="serif">Zing mee!</div><p style="margin:8px 0 0">Iedereen zingen! De muziek staat even stil: zing samen het volgende stuk.</p></div>`);
  if(d.yr){
@@ -936,10 +939,10 @@ function drawTV(){
  let mid;
  if(!d)mid=`<div class="k">Even geduld</div><div class="h">Kerst<span class="gold">bingo</span></div><div class="s">${room?"Wachten op de spelleider…":"Dit scherm volgt de spelleider zodra er een live verbinding is."}</div>`;
  else if(d.sing?.ph==="open")mid=`<div class="singbig"><div><div class="h">Zing mee!</div><div class="s" style="margin-top:2vh;color:#fff">Pico zingt voor. Iedereen zingen!</div></div>${PICO_SING}</div>`;
- else if(d.quiz){const Z=d.quiz,k=`<div class="k">Muziekquiz · nummer ${Z.i+1} van ${Z.n}</div>`;
-  mid=Z.ph==="reveal"?`${k}<div class="h2">${esc(Z.ti)}</div><div class="s">${esc(Z.ar)}</div><div class="h gold" style="font-size:clamp(30px,5vw,64px)">${Z.win!=null?`Goed: ${esc(nm(d,Z.win))} +1`:"Niemand had hem"}</div>`:
-   Z.ph==="judge"?`${k}<div class="h gold">${esc(nm(d,Z.cur))}</div><div class="h2">was eerst! Titel en artiest?</div>${Z.order.length>1?`<div class="s">Daarna: ${Z.order.filter(c=>c!==Z.cur&&!Z.out.includes(c)).map(c=>esc(nm(d,c))).join(", ")||"niemand"}</div>`:""}`:
-   `${k}<div class="h">Wie weet het?</div><div class="s">Druk op de knop op je telefoon en noem titel én artiest</div>`}
+ else if(d.quiz){const Z=d.quiz,af=Z.mode==="af",k=`<div class="k">${af?"Maak het af!":"Muziekquiz"} · nummer ${Z.i+1} van ${Z.n}</div>`;
+  mid=Z.ph==="play"?`${k}<div class="h">Luister goed…</div><div class="s">Zodra de muziek stopt: druk op je telefoon en zing verder!</div>`:Z.ph==="reveal"?`${k}<div class="h2">${esc(Z.ti)}</div><div class="s">${esc(Z.ar)}</div><div class="h gold" style="font-size:clamp(30px,5vw,64px)">${Z.win!=null?`Goed: ${esc(nm(d,Z.win))} +1`:"Niemand had hem"}</div>`:
+   Z.ph==="judge"?`${k}<div class="h gold">${esc(nm(d,Z.cur))}</div><div class="h2">${af?"zingt verder!":"was eerst! Titel en artiest?"}</div>${Z.order.length>1?`<div class="s">Daarna: ${Z.order.filter(c=>c!==Z.cur&&!Z.out.includes(c)).map(c=>esc(nm(d,c))).join(", ")||"niemand"}</div>`:""}`:
+   af?`${k}<div class="h">Wie zingt verder?</div><div class="s">Druk op de knop op je telefoon</div>`:`${k}<div class="h">Wie weet het?</div><div class="s">Druk op de knop op je telefoon en noem titel én artiest</div>`}
  else if(d.yr&&d.yr.ph==="open")mid=`<div class="k">Raad het jaar</div><div class="h">In welk jaar kwam dit nummer uit?</div><div class="s">${d.yr.cnt} van ${d.np||10} spelers hebben gegokt</div>`;
  else if(d.yr&&d.yr.ph==="reveal")mid=`<div class="k">Raad het jaar</div><div class="h2">Het juiste jaar</div><div class="h gold num">${esc(d.yr.y)}</div><div class="s">${d.yr.win.length?`Bonusvakje voor ${d.yr.win.map(c=>esc(nm(d,c))).join(" en ")}`:"Niemand heeft gegokt"}</div>`;
  else if(d.q>=0&&d.phase==="open")mid=`<div class="k">Schattingsvraag ${d.q+1} van ${d.n}</div><div class="h2">${esc(d.t)}</div><div class="s">${d.conf} van ${d.np||10} antwoorden binnen</div>`;
@@ -1021,18 +1024,38 @@ function paneSpelen(){
  const pk=$("#sppick");if(pk)pk.onclick=e=>{e.preventDefault();spPick(SONGS[cur][0],SONGS[cur][1],()=>{spPlay(SONGS[cur][0],SONGS[cur][1]);paneSpelen()})};
  if(L.started&&Date.now()-L.started<30000)startTimer(L.started);
 }
+const qzSong=S=>(S.mode==="af"?L.qz.af:L.qz.songs)[S.i]||["",""];
+const qzList=S=>S.mode==="af"?L.qz.af:L.qz.songs;
+let qzTickOn=false;
+function qzTick(){
+ const S=L.qz.st;if(!S||S.ph!=="play"||!unlocked)return;
+ const left=Math.ceil((S.until-Date.now())/1000);
+ const e=document.getElementById("qzleft");if(e)e.textContent=left>0?`nog ${left} s`:"";
+ if(Date.now()>=S.until){S.ph="open";spPause();beep();saveL();broadcast();if(tab==="quiz")drawQuiz()}
+}
 function paneQuiz(){
  const p=$("#pane"),Z=L.qz;
  p.innerHTML=`<div class="now"><div class="panel" style="display:grid;gap:14px;align-content:start">
   <h2 style="margin:0">Muziekquiz</h2>
   <p class="small muted" style="margin:0">Speel een nummer. Wie als eerste op de knop op zijn telefoon drukt, noemt titel en artiest. Goed = 1 punt. Fout = de volgende in de rij mag. De muziek pauzeert vanzelf bij de eerste druk als Spotify gekoppeld is.</p>
   <div style="display:grid;gap:8px">${Z.songs.map((x,i)=>`<div class="qzrow"><b>${i+1}</b><input data-qt="${i}" value="${esc(x[0])}" aria-label="Titel ${i+1}" placeholder="Titel"><input data-qa="${i}" value="${esc(x[1])}" aria-label="Artiest ${i+1}" placeholder="Artiest"><button data-qs="${i}" ${Z.st?"disabled":""} class="${Z.done.includes(i)?"ghost":""}">${Z.done.includes(i)?"Opnieuw":"Start"}</button></div>`).join("")}</div>
+  <h2 style="margin:10px 0 0">Maak het af!</h2>
+  <p class="small muted" style="margin:0">Het nummer speelt een paar seconden en stopt dan vanzelf. Wie als eerste drukt, zingt het liedje verder. Zonder Spotify zet je de muziek zelf stil als de teller op 0 staat.</p>
+  <div class="row" style="gap:8px"><label for="afsec" class="small">Seconden afspelen</label><input id="afsec" type="number" min="3" max="60" value="${Z.sec}" style="width:6em"></div>
+  <div style="display:grid;gap:8px">${Z.af.map((x,i)=>`<div class="qzrow"><b>${i+1}</b><input data-at="${i}" value="${esc(x[0])}" aria-label="Titel ${i+1}" placeholder="Titel"><input data-aa="${i}" value="${esc(x[1])}" aria-label="Artiest ${i+1}" placeholder="Artiest"><button data-as="${i}" ${Z.st?"disabled":""} class="${Z.doneAf.includes(i)?"ghost":""}">${Z.doneAf.includes(i)?"Opnieuw":"Start"}</button></div>`).join("")}</div>
   ${spBox()}
  </div><div class="panel" id="qzctl"></div></div>`;
+ p.querySelectorAll("[data-at]").forEach(i=>i.oninput=()=>{Z.af[+i.dataset.at][0]=i.value;saveL()});
+ p.querySelectorAll("[data-aa]").forEach(i=>i.oninput=()=>{Z.af[+i.dataset.aa][1]=i.value;saveL()});
+ $("#afsec").onchange=e=>{const v=Math.round(+e.target.value);Z.sec=v>=3&&v<=60?v:10;e.target.value=Z.sec;saveL()};
+ p.querySelectorAll("[data-as]").forEach(b=>b.onclick=()=>{const i=+b.dataset.as,x=Z.af[i];if(!x[0].trim()){toast("Vul eerst een titel in");return}
+  Z.st={id:Date.now(),i,mode:"af",ph:"play",until:Date.now()+Z.sec*1000,order:[],out:[],cur:null,win:null};if(!Z.doneAf.includes(i))Z.doneAf.push(i);saveL();broadcast();paneQuiz();
+  if(spOn())spPlay(x[0].trim(),x[1].trim()).then(ok=>{if(ok&&Z.st&&Z.st.ph==="play")Z.st.until=Date.now()+Z.sec*1000})});
+ if(!qzTickOn){qzTickOn=true;setInterval(qzTick,300)}
  p.querySelectorAll("[data-qt]").forEach(i=>i.oninput=()=>{Z.songs[+i.dataset.qt][0]=i.value;saveL()});
  p.querySelectorAll("[data-qa]").forEach(i=>i.oninput=()=>{Z.songs[+i.dataset.qa][1]=i.value;saveL()});
  p.querySelectorAll("[data-qs]").forEach(b=>b.onclick=()=>{const i=+b.dataset.qs,x=Z.songs[i];if(!x[0].trim()){toast("Vul eerst een titel in");return}
-  Z.st={id:Date.now(),i,ph:"open",order:[],out:[],cur:null,win:null};if(!Z.done.includes(i))Z.done.push(i);saveL();broadcast();paneQuiz();
+  Z.st={id:Date.now(),i,mode:"tt",ph:"open",order:[],out:[],cur:null,win:null};if(!Z.done.includes(i))Z.done.push(i);saveL();broadcast();paneQuiz();
   if(spOn())spPlay(x[0].trim(),x[1].trim())});
  spWire(paneQuiz);drawQuiz();
 }
@@ -1043,23 +1066,25 @@ function drawQuiz(){
  let h;
  if(!S)h=`<h3>Klaar</h3><p class="muted" style="margin:0">Kies links een nummer en druk op Start.</p>`;
  else{
-  const x=Z.songs[S.i],q=S.order.filter(c=>c!==S.cur&&!S.out.includes(c));
-  h=`<div class="small muted">Nummer ${S.i+1} van ${Z.songs.length}</div><div class="qzbig">${esc(x[0])} <span class="muted">– ${esc(x[1])}</span></div>`;
-  if(S.ph==="open")h+=`<p style="margin:6px 0">${S.out.length?"Opnieuw open: wie weet het wel?":"Het nummer speelt. Wachten op de eerste druk…"}</p><div class="row">${sm("qzrev","Toon antwoord")}${sm("qzstop","Stoppen")}</div>`;
-  else if(S.ph==="judge")h+=`<div class="claim" style="margin:8px 0"><span class="o">1e</span><div class="w"><b>Kaart ${S.cur+1} · ${esc(name(S.cur))}</b><div class="small">mag titel en artiest noemen</div></div><button class="gold" id="qzok">Goed ✓</button><button class="ghost" id="qzno">Fout ✗</button></div>${q.length?`<p class="small" style="margin:0">Daarna in de rij: ${q.map(c=>esc(name(c))).join(", ")}</p>`:""}<div class="row" style="margin-top:8px">${sm("qzrev","Toon antwoord")}</div>`;
+  const x=qzSong(S),q=S.order.filter(c=>c!==S.cur&&!S.out.includes(c)),af=S.mode==="af";
+  h=`<div class="small muted">${af?"Maak het af! · ":""}Nummer ${S.i+1} van ${qzList(S).length}</div><div class="qzbig">${esc(x[0])} <span class="muted">– ${esc(x[1])}</span></div>`;
+  if(S.ph==="play")h+=`<p style="margin:6px 0">De muziek speelt <b id="qzleft"></b>. Daarna stopt hij vanzelf en gaan de knoppen open.</p><div class="row"><button class="gold" id="qzopen">Nu stoppen</button>${sm("qzstop","Stoppen")}</div>`;
+  else if(S.ph==="open")h+=`<p style="margin:6px 0">${S.out.length?"Opnieuw open: wie weet het wel?":"Het nummer speelt. Wachten op de eerste druk…"}</p><div class="row">${sm("qzrev","Toon antwoord")}${sm("qzstop","Stoppen")}</div>`;
+  else if(S.ph==="judge")h+=`<div class="claim" style="margin:8px 0"><span class="o">1e</span><div class="w"><b>Kaart ${S.cur+1} · ${esc(name(S.cur))}</b><div class="small">${af?"zingt het liedje verder":"mag titel en artiest noemen"}</div></div><button class="gold" id="qzok">Goed ✓</button><button class="ghost" id="qzno">Fout ✗</button></div>${q.length?`<p class="small" style="margin:0">Daarna in de rij: ${q.map(c=>esc(name(c))).join(", ")}</p>`:""}<div class="row" style="margin-top:8px">${sm("qzrev","Toon antwoord")}</div>`;
   else h+=`<p style="margin:6px 0">${S.win!=null?`<b class="goldt">Goed geraden door ${esc(name(S.win))}</b>`:"Niemand had hem goed."}</p><div class="row"><button id="qznext">Klaar, terug</button></div>`;
  }
  el.innerHTML=`${h}<h3 style="margin-top:22px">Stand</h3>${pts.length?`<div class="alist">${pts.map(([c,n])=>`<span class="${top.includes(+c)?"w":""}">${esc(name(+c))}: ${n}</span>`).join("")}</div>`:`<p class="small muted">Nog geen punten.</p>`}
  <div class="row" style="margin-top:12px">${top.length&&!Z.given?`<button class="gold" id="qzbon">Bonusvakje voor ${top.map(c=>esc(name(c))).join(" en ")}</button>`:Z.given?`<span class="ok">Bonusvakje gegeven</span>`:""}${sm("qzreset","Quiz opnieuw")}</div>`;
  const on=(id,f)=>{const e=$("#"+id);if(e)e.onclick=f};
- const upd=()=>{saveL();broadcast();drawQuiz();const any=document.querySelectorAll("[data-qs]");any.forEach(b=>b.disabled=!!L.qz.st)};
+ const upd=()=>{saveL();broadcast();drawQuiz();document.querySelectorAll("[data-qs],[data-as]").forEach(b=>b.disabled=!!L.qz.st)};
  on("qzok",()=>{Z.pts[S.cur]=(Z.pts[S.cur]||0)+1;S.win=S.cur;S.ph="reveal";upd();spResume()});
- on("qzno",()=>{S.out.push(S.cur);const n=S.order.find(c=>!S.out.includes(c));if(n!=null)S.cur=n;else{S.cur=null;S.ph="open";spResume()}upd()});
+ on("qzno",()=>{S.out.push(S.cur);const n=S.order.find(c=>!S.out.includes(c));if(n!=null)S.cur=n;else{S.cur=null;S.ph="open";if(S.mode!=="af")spResume()}upd()});
+ on("qzopen",()=>{S.until=Date.now();qzTick()});
  on("qzrev",()=>{const wasJ=S.ph==="judge";S.ph="reveal";S.win=null;S.cur=null;upd();if(wasJ)spResume()});
  on("qzstop",()=>{Z.st=null;spPause();upd()});
  on("qznext",()=>{Z.st=null;spPause();paneQuiz();saveL();broadcast()});
  on("qzbon",()=>{top.forEach(c=>L.bonus[c]=(L.bonus[c]||0)+1);Z.given=true;upd()});
- on("qzreset",()=>ask("Quiz opnieuw beginnen? De punten worden gewist.",()=>{Z.st=null;Z.pts={};Z.done=[];Z.given=false;saveL();broadcast();paneQuiz()}));
+ on("qzreset",()=>ask("Quiz opnieuw beginnen? De punten worden gewist.",()=>{Z.st=null;Z.pts={};Z.done=[];Z.doneAf=[];Z.given=false;saveL();broadcast();paneQuiz()}));
 }
 function drawMeter(){
  const el=$("#meter");if(!el)return;
