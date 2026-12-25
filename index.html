@@ -299,7 +299,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
 <body>
 <header class="top"><div class="wrap"><a class="brand" href="#"><span class="ico" id="bico"></span>Kerstbingo <span class="muted" style="font-weight:600">met Robi &amp; Pico</span></a><span class="chip" id="conn"><i></i><span>Offline</span></span></div></header>
 <main><div class="wrap" id="app"><p>Kerstbingo laden…</p></div></main>
-<footer><div class="wrap">Kerstbingo met Robi &amp; Pico · Studio Robi Entertainment · 40 nummers</div></footer>
+<footer><div class="wrap">Kerstbingo met Robi &amp; Pico · Studio Robi Entertainment · 50 nummers</div></footer>
 <div class="toast" id="toast" role="status"></div>
 <div class="dlg" id="dlg"><div class="panel"><p id="dlgText"></p><div class="row"><button id="dlgYes">Ja</button><button class="ghost" id="dlgNo">Annuleren</button></div></div></div>
 
@@ -308,50 +308,59 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
 /* ===== Gegevens ===== */
 /* [titel, artiest, soort (k = kerstnummer, m = meezinger), jaar van uitbrengen] */
 const SONGS=[
- ["Last Christmas","Wham!","k",1984],
- ["All I Want for Christmas Is You","Mariah Carey","k",1994],
- ["Do They Know It's Christmas?","Band Aid","k",1984],
- ["Lonely This Christmas","Mud","k",1974],
- ["Merry Xmas Everybody","Slade","k",1973],
- ["Merry Christmas Everyone","Shakin' Stevens","k",1985],
- ["Driving Home for Christmas","Chris Rea","k",1986],
- ["Fairytale of New York","The Pogues & Kirsty MacColl","k",1987],
- ["Wonderful Christmastime","Paul McCartney","k",1979],
- ["Happy Xmas (War Is Over)","John Lennon & Yoko Ono","k",1971],
- ["Step into Christmas","Elton John","k",1973],
- ["I Wish It Could Be Christmas Everyday","Wizzard","k",1973],
- ["Rockin' Around the Christmas Tree","Brenda Lee","k",1958],
- ["Jingle Bell Rock","Bobby Helms","k",1957],
- ["White Christmas","Bing Crosby","k",1942],
- ["Let It Snow! Let It Snow! Let It Snow!","Dean Martin","k",1959],
- ["It's Beginning to Look a Lot Like Christmas","Michael Bublé","k",2011],
- ["Feliz Navidad","José Feliciano","k",1970],
- ["Santa Claus Is Comin' to Town","Bruce Springsteen","k",1975],
- ["Mary's Boy Child / Oh My Lord","Boney M.","k",1978],
- ["Wonderful Dreams (Holidays Are Coming)","Melanie Thornton","k",2001],
- ["Santa Tell Me","Ariana Grande","k",2014],
- ["Underneath the Tree","Kelly Clarkson","k",2013],
- ["Thank God It's Christmas","Queen","k",1984],
- ["Eenzame kerst","André Hazes","k",1976],
- ["Stille nacht","Traditioneel","k",1818],
- ["Zoutelande","BLØF & Geike Arnaert","m",2017],
- ["Het is een nacht","Guus Meeuwis","m",1995],
- ["Mag ik dan bij jou","Claudia de Breij","m",2011],
- ["Bloed, zweet en tranen","André Hazes","m",2002],
- ["Zij gelooft in mij","André Hazes","m",1981],
- ["Heb je even voor mij","Frans Bauer","m",2003],
- ["15 miljoen mensen","Fluitsma & Van Tijn","m",1996],
- ["Avond","Boudewijn de Groot","m",1997],
- ["Viva Hollandia","Wolter Kroes","m",2008],
- ["Sweet Caroline","Neil Diamond","m",1969],
- ["Dancing Queen","ABBA","m",1976],
- ["I Will Survive","Gloria Gaynor","m",1978],
- ["Don't Stop Me Now","Queen","m",1978],
- ["Laat me","Ramses Shaffy","m",1978]
-];
+ ["Stiekem gedanst", "", "m", null],
+ ["Acid Rain", "", "m", null],
+ ["Boom, Boom, Boom, Boom!!", "Vengaboys", "m", 1998],
+ ["Schudden", "", "m", null],
+ ["Paloma Blanca", "George Baker Selection", "m", 1975],
+ ["Atemlos durch die Nacht", "Helene Fischer", "m", 2013],
+ ["Shake It Off", "Taylor Swift", "m", 2014],
+ ["Stiekem maan", "", "m", null],
+ ["Feestje op mijn graf", "", "m", null],
+ ["Spijt komt later", "", "m", null],
+ ["Het antwoord van Flappie", "", "m", null],
+ ["Homecoming", "", "m", null],
+ ["All I Want for Christmas Is You", "Mariah Carey", "k", 1994],
+ ["Driving Home for Christmas", "Chris Rea", "k", 1986],
+ ["Feliz Navidad", "José Feliciano", "k", 1970],
+ ["99 Luftballons", "Nena", "m", 1983],
+ ["Dan volg je haar benen", "", "m", null],
+ ["Van Goes tot Purmerend", "", "m", null],
+ ["Altijd vrijgezel", "", "m", null],
+ ["Dromen zijn bedrog", "Marco Borsato", "m", 1994],
+ ["Smells Like Teen Spirit", "Nirvana", "m", 1991],
+ ["Welcome to the Jungle", "Guns N' Roses", "m", 1987],
+ ["Do They Know It's Christmas?", "Band Aid", "k", 1984],
+ ["Viben", "", "m", null],
+ ["Captain Jack", "Captain Jack", "m", 1995],
+ ["Mexico", "Bond zonder Naam", "m", 1975],
+ ["Take On Me", "a-ha", "m", 1985],
+ ["Stayin' Alive", "Bee Gees", "m", 1977],
+ ["Tragedy", "Bee Gees", "m", 1979],
+ ["Hardcore Vibes", "Dune", "m", 1995],
+ ["Delilah (pull me out of this)", "Fred again..", "m", 2022],
+ ["Boccaccio", "", "m", null],
+ ["Why Won't She Leave Me Alone", "", "m", null],
+ ["100 tranen", "", "m", null],
+ ["Africa", "Toto", "m", 1982],
+ ["I Got a Woman", "Ray Charles", "m", 1954],
+ ["Wackelkontakt", "Oimara", "m", 2024],
+ ["Ich verkaufe meinen Körper", "", "m", null],
+ ["Nijmegen", "", "m", null],
+ ["Ernems trots", "", "m", null],
+ ["Last Christmas", "Wham!", "k", 1984],
+ ["Rockin' Around the Christmas Tree", "Brenda Lee", "k", 1958],
+ ["Piano Man", "Billy Joel", "m", 1973],
+ ["Rhythm Is a Dancer", "Snap!", "m", 1992],
+ ["Major Tom (völlig losgelöst)", "Peter Schilling", "m", 1983],
+ ["Mr. Brightside", "The Killers", "m", 2004],
+ ["Dancing Queen", "ABBA", "m", 1976],
+ ["Eye of the Tiger", "Survivor", "m", 1982],
+ ["Gimme! Gimme! Gimme! (A Man After Midnight)", "ABBA", "m", 1979],
+ ["Sultans of Swing", "Dire Straits", "m", 1978]];
 /* 10 kaarten van 24 nummers (middenvak gratis). Elk nummer staat op precies 6 kaarten. */
-const CARDS0=[[28,32,16,1,39,3,23,27,19,25,22,37,18,26,38,33,5,20,7,14,24,0,12,30],[35,31,26,6,24,17,8,21,25,4,36,29,19,20,15,11,34,10,13,2,9,27,1,7],[3,33,29,16,30,8,5,12,0,39,6,37,15,4,23,28,9,36,32,22,14,21,10,2],[10,11,23,6,25,29,21,38,5,31,13,12,30,34,27,39,4,20,1,17,18,32,35,14],[22,17,7,31,19,34,2,35,36,26,16,8,18,3,33,13,9,0,15,28,38,11,37,24],[12,3,22,20,28,30,18,25,24,36,31,1,33,13,15,21,6,26,29,16,19,8,32,4],[38,39,11,9,14,10,3,2,33,21,27,13,22,7,28,37,5,23,34,30,1,35,0,17],[9,8,11,17,6,37,12,24,39,10,0,23,18,16,25,20,38,19,27,34,7,15,32,29],[2,31,26,35,18,11,9,23,30,38,8,29,16,36,25,17,7,4,5,28,14,6,20,3],[14,1,24,32,10,36,37,34,22,35,15,12,5,21,27,0,26,19,39,4,31,33,13,2]];
-const ORDER=[31,17,7,27,8,32,11,26,24,29,13,22,38,12,20,5,35,37,21,15,4,23,39,18,0,1,28,34,19,9,36,6,16,3,10,2,14,25,33,30];
+const CARDS0=makeCards(2512,10);
+const ORDER=[45,12,36,1,33,24,8,22,44,38,18,10,49,9,16,29,31,26,13,4,11,27,39,15,32,5,34,6,25,3,42,35,43,0,19,20,21,37,28,48,14,2,17,41,40,30,23,7,47,46];
 const CODES0=["7XZ33","QQHTE","9FQJU","RET6L","QJWM2","HBKFR","GDYL9","XTNJK","LXHGH","F6XCN"];
 const JOKERS=["TL44X","LUVQF","JLJKV","GJY3D","L6S97","ZGJ3B","8M8P8","EC93T","54ZAN","EGZEG"];
 const PIN="2512";
@@ -361,11 +370,11 @@ let CARDS=CARDS0,CODES=CODES0,NP=10,GKEY="";
 function rng(a){a>>>=0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function h32(str){let h=2166136261;for(const ch of str){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
 function makeCards(seed,n){
- const R=rng(seed*7919+n*104729+1),use=Array(40).fill(0),cards=[];
+ const R=rng(seed*7919+n*104729+1),use=Array(SONGS.length).fill(0),cards=[];
  for(let c=0;c<n;c++){
   let best=null,bs=1e9;
   for(let k=0;k<60;k++){
-   const pick=[...Array(40).keys()].map(i=>[use[i]+R()*0.999,i]).sort((x,y)=>x[0]-y[0]).slice(0,24).map(x=>x[1]);
+   const pick=[...Array(SONGS.length).keys()].map(i=>[use[i]+R()*0.999,i]).sort((x,y)=>x[0]-y[0]).slice(0,24).map(x=>x[1]);
    const set=new Set(pick);let mx=0;for(const o of cards){let ov=0;for(const v of o)if(set.has(v))ov++;if(ov>mx)mx=ov}
    if(mx<bs){bs=mx;best=pick}
   }
@@ -396,18 +405,18 @@ const newKey=n=>{const s=Math.floor(Math.random()*32768);return B32[s>>10&31]+B3
 const AFDEF=[["Jingle Bells","Frank Sinatra"],["Hey Jude","The Beatles"],["Bohemian Rhapsody","Queen"],["De vlieger","André Hazes"],["Ik leef niet meer voor jou","Marco Borsato"]];
 const QZDEF=[["Santa Baby","Eartha Kitt"],["Blue Christmas","Elvis Presley"],["Mistletoe","Justin Bieber"],["Sleigh Ride","The Ronettes"],["Brabant","Guus Meeuwis"]];
 const QDEF=[
- {t:"Hoeveel echte kerstbomen worden er elk jaar in Nederland verkocht?",a:2500000,u:"kerstbomen",x:"Kwekers schatten 2,5 tot 3 miljoen per jaar; zo’n 60 tot 70% gaat de week na Sinterklaas de deur uit."},
- {t:"Hoeveel liter glühwein drinken de Duitsers per jaar?",a:50000000,u:"liter",x:"Branche-schatting: rond de 50 miljoen liter, goed voor zo’n 250 miljoen bekers."},
- {t:"Hoeveel kilometer is het hemelsbreed van Gendt naar het dorp van de Kerstman in Rovaniemi (Lapland)?",a:1970,u:"km",x:"Santa Claus Village ligt precies op de poolcirkel. Met de slee: hemelsbreed ongeveer 1.970 km."},
- {t:"Hoeveel lampjes hangen er in de beroemde kerstboom van het Rockefeller Center in New York?",a:50000,u:"lampjes",x:"Zo’n 50.000 ledlampjes aan ongeveer 8 kilometer snoer, met een Swarovski-ster in de top."},
- {t:"Hoe hoog was de hoogste gekapte kerstboom ooit, in meters?",a:67,u:"meter",x:"Een Douglasspar van 67,4 meter, in 1950 bij een winkelcentrum in Seattle (Guinness World Records)."},
- {"t": "Hoeveel rendieren trekken de slee van de Kerstman, Rudolf meegeteld?", "a": 9, "u": "rendieren", "x": "Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donder, Blitzen… en Rudolf met zijn rode neus."},
- {"t": "Hoeveel cadeautjes krijg je in totaal in het liedje ‘The Twelve Days of Christmas’?", "a": 364, "u": "cadeautjes", "x": "Tel alle dagen bij elkaar op: 1 + 3 + 6 + … + 78 = 364. Bijna één cadeautje per dag van het jaar!"},
- {"t": "Hoeveel jaar oud is het kerstlied ‘Stille nacht’ dit jaar?", "a": 208, "u": "jaar", "x": "Het werd voor het eerst gezongen op kerstavond 1818 in Oberndorf, bij Salzburg."},
- {"t": "Hoeveel minuten duurt de kerstfilm ‘Home Alone’?", "a": 103, "u": "minuten", "x": "Home Alone (1990) duurt 1 uur en 43 minuten."},
- {"t": "Hoeveel jaar geleden kwam ‘Last Christmas’ van Wham! uit?", "a": 42, "u": "jaar", "x": "Uitgebracht in december 1984, dus 42 jaar geleden. Pas op 1 januari 2021 stond het voor het eerst op nummer 1 in Engeland."}
+ {"t": "Hoeveel liter glühwein drinken ze in Duitsland per jaar?", "a": 50000000, "u": "liter", "x": "Ongeveer 50 miljoen liter per jaar. Prost!"},
+ {"t": "Hoeveel lampjes hangen er in de beroemde kerstboom bij Rockefeller Center in New York?", "a": 50000, "u": "lampjes", "x": "Ongeveer 50.000 lampjes, aan zo’n 8 kilometer snoer."},
+ {"t": "Hoeveel kilometer is het hemelsbreed van Gendt naar de Kerstman in Rovaniemi, Lapland?", "a": 1965, "u": "km", "x": "Hemelsbreed ongeveer 1.965 km. Met de slee ben je er zo!"},
+ {"t": "Hoe vaak is ‘All I Want for Christmas Is You’ op Spotify beluisterd?", "a": 2660000000, "u": "keer", "x": "Ruim 2,66 miljard keer. Het meest gestreamde kerstnummer ooit."},
+ {"t": "Hoeveel echte kerstbomen worden er per jaar in Nederland verkocht?", "a": 2500000, "u": "kerstbomen", "x": "Tussen de 2,5 en 3 miljoen kerstbomen per jaar."},
+ {"t": "Hoe oud is de acteur die Kevin speelde in ‘Home Alone’ nu?", "a": 46, "u": "jaar", "x": "Macaulay Culkin is 46. Kevin zelf was 8 in 1990 en zou nu dus zo’n 44 zijn."},
+ {"t": "Hoeveel jaar moet een kerstboom groeien tot hij 2 meter hoog is?", "a": 10, "u": "jaar", "x": "Ongeveer 10 jaar. Denk daar maar aan als je hem in januari bij het oud papier zet."},
+ {"t": "In Japan eten heel veel mensen op kerstavond bij KFC. Hoeveel Japanse gezinnen doen dat ongeveer?", "a": 3600000, "u": "gezinnen", "x": "Ongeveer 3,6 miljoen gezinnen. Sinds een reclamecampagne uit 1974 is ‘Kentucky for Christmas’ een traditie in Japan."},
+ {"t": "Hoe vaak was het de afgelopen 100 jaar officieel een witte kerst in Nederland?", "a": 7, "u": "keer", "x": "7 keer: in 1938, 1940, 1950, 1964, 1981, 2009 en 2010."},
+ {"t": "Hoeveel kerstmannen heeft IJsland?", "a": 13, "u": "kerstmannen", "x": "13! De ‘Jólasveinar’ komen één voor één naar de stad in de 13 nachten voor kerst."}
 ];
-const TIPS=["Pas op 1 januari 2021, ruim 36 jaar na de release, stond dit nummer voor het eerst op nummer 1 in Engeland.", "Pas in december 2019, 25 jaar na de release, bereikte dit nummer voor het eerst de nummer-1-positie in Amerika.", "Bob Geldof en Midge Ure schreven het om geld op te halen voor de hongersnood in Ethiopië. Alle sterren namen het op één dag op.", "Dit was in 1974 de kerst-nummer-1 in Engeland. Zanger Les Gray zingt het met een flinke knipoog naar Elvis.", "Slade nam dit kerstnummer op in de zomer van 1973, in New York. Het werd dat jaar de kerst-nummer-1 in Engeland.", "Shakin' Stevens had hiermee de kerst-nummer-1 van 1985 in Engeland.", "Chris Rea kreeg het idee toen hij met zijn vrouw in de file stond, op weg naar huis voor de kerst.", "In 1987 bleef dit nummer in Engeland steken op nummer 2, achter ‘Always on My Mind’ van de Pet Shop Boys.", "Paul McCartney speelde alle instrumenten van dit nummer zelf in.", "Het kinderkoor dat je hoort, is het Harlem Community Choir uit New York.", "Dit was een losse kerstsingle: het staat niet op een gewoon studioalbum van Elton John.", "In 1973 streden Wizzard en Slade om de kerst-nummer-1. Slade won, Wizzard strandde op nummer 4.", "Brenda Lee was pas 13 toen ze dit opnam. In 2023, 65 jaar later, stond het voor het eerst op nummer 1 in Amerika.", "Bobby Helms was eigenlijk countryzanger. Het bekende gitaarloopje is van sessiegitarist Hank Garland.", "Volgens Guinness World Records is dit de best verkochte single ooit: naar schatting meer dan 50 miljoen exemplaren.", "Dit sneeuwliedje werd in juli 1945 geschreven, in Hollywood, tijdens een hittegolf.", "Het nummer is al uit 1951, geschreven door Meredith Willson. Michael Bublé zette het op zijn album ‘Christmas’ uit 2011.", "José Feliciano schreef het in 1970, toen hij heimwee had naar Puerto Rico.", "Bruce Springsteen nam deze versie live op, tijdens een concert in december 1975.", "Met dit nummer had Boney M. de kerst-nummer-1 van 1978 in Engeland.", "Iedereen kent dit nummer van de kerstreclame van Coca-Cola met de verlichte vrachtwagens.", "Ariana Grande bracht dit in 2014 uit. Sindsdien duikt het elke december weer op in de hitlijsten.", "Kelly Clarkson schreef dit samen met Greg Kurstin, in de stijl van de grote ‘wall of sound’ uit de jaren zestig.", "Roger Taylor en Brian May schreven het. Het is de enige kerstsingle die Queen ooit uitbracht.", "Een van de bekendste Nederlandstalige kerstliedjes, gezongen door André Hazes.", "Het lied werd voor het eerst gezongen op kerstavond 1818 in Oberndorf, bij Salzburg. Volgens het verhaal op gitaar, omdat het orgel kapot was.", "Zoutelande is een dorp aan de Zeeuwse kust. Geike Arnaert is een Belgische zangeres, eerder van de band Hooverphonic.", "Het nummer heet officieel ‘Het is een nacht… (Levensecht)’ en was de grote doorbraak van Guus Meeuwis.", "Claudia de Breij is naast zangeres ook cabaretier en presentator.", "Een van de laatste grote hits van André Hazes. Hij overleed in 2004.", "Een van de bekendste levensliederen van André Hazes en een vaste waarde in de Top 2000.", "Een echte Frans Bauer-meezinger. Probeer maar eens níet mee te klappen!", "Dit nummer werd gemaakt voor een reclame van de Postbank en werd daarna een nummer-1-hit.", "Een vaste topper in de Top 2000 van NPO Radio 2.", "Dit werd het lijflied van de Oranje-fans tijdens het EK voetbal van 2008.", "In het stadion van de Boston Red Sox zingt het hele publiek dit al sinds de jaren negentig mee.", "Dit was de enige nummer-1-hit van ABBA in Amerika.", "Dit nummer begon als B-kant. Dj's draaiden het zo vaak dat het de echte hit werd.", "Bij de release kwam het in Engeland maar tot nummer 9. Nu is het een van de bekendste nummers van Queen.", "Ruim dertig jaar later werd het opnieuw een grote hit, toen Ramses Shaffy het met Alderliefste zong."];
+const TIPS=["", "", "De Vengaboys kwamen uit Nederland. Dit nummer werd in 1999 een nummer-1-hit in Engeland.", "", "George Baker heet eigenlijk Hans Bouwens en komt uit Zaandam. Paloma Blanca werd een wereldhit.", "Een van de best verkochte Duitse schlagers ooit. Helene Fischer is geboren in Siberië.", "Het eerste nummer van haar album ‘1989’, vernoemd naar haar geboortejaar.", "", "", "", "", "", "Het meest gestreamde kerstnummer op Spotify: ruim 2,6 miljard keer.", "Chris Rea kreeg het idee toen hij met zijn vrouw in de file stond, op weg naar huis voor de kerst.", "José Feliciano schreef het in 1970, toen hij heimwee had naar Puerto Rico.", "Het nummer gaat over 99 ballonnen die per ongeluk een oorlog laten beginnen. Er is ook een Engelse versie: ‘99 Red Balloons’.", "", "", "", "Dit was de grote doorbraak van Marco Borsato. Het stond wekenlang op nummer 1.", "De titel komt van een deodorant, ‘Teen Spirit’. Kurt Cobain wist dat niet toen hij het nummer zo noemde.", "Het eerste nummer van hun debuutalbum ‘Appetite for Destruction’, het best verkochte debuutalbum ooit in Amerika.", "Bob Geldof en Midge Ure schreven het om geld op te halen voor de hongersnood in Ethiopië. Alle sterren namen het op één dag op.", "", "Een Duitse dancehit uit de jaren negentig. Iedereen kent het salueren op de dansvloer!", "Een vaste meezinger op Nederlandse feesten, met het bekende ‘olé olé’.", "De videoclip met de getekende animatie is een van de bekendste clips ooit. Op YouTube is hij meer dan 2 miljard keer bekeken.", "Gemaakt voor de film ‘Saturday Night Fever’. Het tempo is ideaal voor reanimatie: artsen leren het ritme van dit nummer!", "De drie broers Gibb maakten de ‘explosie’-geluiden in het nummer met hun eigen stem.", "Een Duitse rave-klassieker uit de jaren negentig.", "Fred again.. maakt veel nummers van stukjes stem die hij opneemt van vrienden en video's.", "", "", "", "Toto schreef het over Afrika zonder er ooit geweest te zijn. In de Namibische woestijn staat een installatie die het nummer eindeloos afspeelt.", "Een van de eerste soulnummers ooit. Elvis Presley zong het later ook.", "Oimara is een Beierse zanger. Dit nummer werd in 2025 een enorme hit in Duitsland en Nederland.", "", "", "", "Pas op 1 januari 2021, ruim 36 jaar na de release, stond dit nummer voor het eerst op nummer 1 in Engeland.", "Brenda Lee was pas 13 toen ze dit opnam. In 2023, 65 jaar later, stond het voor het eerst op nummer 1 in Amerika.", "Billy Joel schreef het over de tijd dat hij zelf als pianist in een bar in Los Angeles werkte.", "Snap! kwam uit Duitsland. Het nummer stond in heel veel landen op nummer 1.", "Het nummer gaat over astronaut Major Tom, een knipoog naar ‘Space Oddity’ van David Bowie.", "In Engeland stond dit nummer meer dan 400 weken in de hitlijst. Vaker dan welk ander nummer ook.", "Dit was de enige nummer-1-hit van ABBA in Amerika.", "Gemaakt voor de film ‘Rocky III’, nadat Sylvester Stallone geen toestemming kreeg om ‘Another One Bites the Dust’ van Queen te gebruiken.", "Madonna gebruikte het bekende synthesizerloopje in haar hit ‘Hung Up’ uit 2005.", "Mark Knopfler schreef het na een avond in een bijna lege pub, waar een bandje speelde voor een handjevol mensen."];
 const ROUNDS=["1 rij","2 rijen","Volle kaart"];
 
 /* ===== Hulp ===== */
@@ -449,6 +458,7 @@ const L=load("kb-leider",{});
 setGame(L.gkey||"");
 const fitL=()=>{const nq=QDEF.length;L.names=Array.from({length:NP},(_,i)=>(L.names||[])[i]||"");L.guess=Array.from({length:NP},(_,i)=>{const g=(L.guess||[])[i]||[];return Array.from({length:Math.max(nq,(L.qs||[]).length)},(_,q)=>g[q]??"")})};
 fitL();
+if(L.sv!==50){Object.assign(L,{sv:50,order:ORDER,pos:-1,round:0,started:0,extra:{},pex:{},bonus:{},claims:[],ack:{},jokSet:[],away:{},yr:null,sing:null,fx:null,tips:{},qs:null,qstate:null,guess:null,live:null});fitL();}
 L.order=L.order||ORDER;
 L.pos=L.pos??-1;
 L.round=L.round??0;
@@ -508,7 +518,7 @@ function liveState(){
   conf:q>=0?L.guess.filter(g=>g[q]!=="").length:0,
   qwin:rev?closest(L.guess.map(g=>num(g[q])),Q.a):[],
   jokers:L.jokSet,bon:L.bonus,
-  song:{p:L.pos,tot:40,st:L.started},round:L.round,
+  song:{p:L.pos,tot:SONGS.length,st:L.started},round:L.round,
   yr:L.yr?{id:L.yr.id,ph:L.yr.ph,y:L.yr.ph==="reveal"?L.yr.y:null,win:L.yr.ph==="reveal"?yrWinners():[],cnt:Object.keys(L.yr.ans).length}:null,
   sing:L.sing?{id:L.sing.id,ph:L.sing.ph,win:L.sing.win??null}:null,
   fx:L.fx&&Date.now()-L.fx.id<15000?L.fx:null,
@@ -598,7 +608,7 @@ function viewStart(){
  <p class="lead">Robi en Pico draaien de leukste kerstnummers en meezingers. Herken ze, streep ze weg en druk op <b>“Ho ho ho!”</b> zodra je rij vol is.</p>
  <form class="join" id="f"><input id="code" autocomplete="off" maxlength="9" placeholder="CODE" aria-label="Jouw spelerscode"><button>Open mijn kaart</button></form>
  <p class="small muted" style="margin-top:10px">Je code staat op het briefje van de spelleider.</p>
- <div class="facts"><div><b>40</b><span>nummers</span></div><div><b>3</b><span>rondes</span></div><div><b>2</b><span>jokers te winnen</span></div></div>
+ <div class="facts"><div><b>${SONGS.length}</b><span>nummers</span></div><div><b>3</b><span>rondes</span></div><div><b>2</b><span>jokers te winnen</span></div></div>
  <p class="small" style="margin-top:28px"><a href="#spelleider">Spelleider</a> · <a href="#scherm">Tv-scherm</a></p></div>
  <div class="art">${ART}</div></section>`;
  $("#f").onsubmit=e=>{e.preventDefault();const c=resolveCode($("#code").value);if(c)location.hash="k-"+c;else toast("Deze code ken ik niet")};
@@ -832,7 +842,7 @@ function viewPlayer(raw){
  const code=resolveCode(raw),c=code?CODES.indexOf(code):-1;
  if(c<0){app.innerHTML=`<div class="panel"><h2>Kaart niet gevonden</h2><p><a href="#">Terug naar de start</a></p></div>`;return}
  myCard=c;jMode=false;liveKey="";
- PS=load("kb-k-"+code,{});PS.on=PS.on||Array(25).fill(false);PS.on[12]=true;PS.a=PS.a||{};PS.extra=PS.extra||[];
+ PS=load("kb-k-"+code,{});if(PS.sv!==50)PS={sv:50};PS.on=PS.on||Array(25).fill(false);PS.on[12]=true;PS.a=PS.a||{};PS.extra=PS.extra||[];
  if(PS.jUsed!=null){if(!PS.extra.includes(PS.jUsed))PS.extra.push(PS.jUsed);delete PS.jUsed}
  app.innerHTML=`<div class="player"><div id="pcard"></div><div class="side"><div id="pclaim"></div><div id="plive"></div><div id="pmsg"></div><div class="panel" id="pjok"></div>
  <div class="panel small"><h3>Zo werkt het</h3><p>Hoor je een nummer van je kaart? Tik erop om het weg te strepen; nog eens tikken maakt het ongedaan. Rondes: 1 rij → 2 rijen → volle kaart. Een rij mag horizontaal, verticaal of diagonaal. Rij vol? Druk op <b>Ho ho ho!</b></p><p class="muted" style="margin:0">Je kaart wordt op dit toestel bewaard. <a href="#">Andere code</a></p></div></div></div>`;
@@ -958,7 +968,7 @@ function drawTV(){
  else mid=`<div class="k">Ronde ${d.round+1} · ${ROUNDS[d.round]}</div><div class="h">Kerst<span class="gold">bingo</span></div><div class="s">We beginnen zo.</div>`;
  el.innerHTML=`<div class="tb"><span class="brand">${ROBI_FACE(44)} Kerstbingo <span class="muted" style="font-weight:600">met Robi &amp; Pico</span></span><span class="chip ${room&&connected?"on":""}"><i></i>${room&&connected?"Live":"Offline"}</span></div>
  <div class="mid">${d?.claims?.length?`<div class="alert">Ho ho ho! ${d.claims.map(c=>`Kaart ${c+1} · ${esc(nm(d,c))}`).join(", ")}</div>`:""}${mid}</div>
- ${d?.sing?.ph==="open"?"":`<div class="mascots">${MASCOTS}</div>`}<div class="foot"><span>${d&&d.song.p>=0?`${d.song.p+1} van 40 nummers gedraaid`:""}</span><span>Rij vol? Druk op Ho ho ho! op je telefoon</span></div>`;
+ ${d?.sing?.ph==="open"?"":`<div class="mascots">${MASCOTS}</div>`}<div class="foot"><span>${d&&d.song.p>=0?`${d.song.p+1} van ${d.song.tot||50} nummers gedraaid`:""}</span><span>Rij vol? Druk op Ho ho ho! op je telefoon</span></div>`;
  tickTV();
 }
 function tension(d){
@@ -1005,7 +1015,7 @@ function paneSpelen(){
  const yt=s=>"https://www.youtube.com/results?search_query="+encodeURIComponent(SONGS[s][0]+" "+SONGS[s][1]);
  p.innerHTML=`<div style="margin-bottom:18px">${spBox()}</div><div class="now">
  <div class="stage">${cur==null?`<div class="t">Klaar voor de start</div><div class="a">Druk op “Volgend nummer” om te beginnen.</div>`:
-  `<span class="tag">${SONGS[cur][2]==="m"?"Meezinger":"Kerstnummer"} · ${SONGS[cur][3]}</span><div class="n">Nummer ${L.pos+1} van 40</div><div class="t">${esc(SONGS[cur][0])}</div><div class="a">${esc(SONGS[cur][1])}</div><span style="margin-top:10px;font-size:14px"><a href="${yt(cur)}" target="_blank" rel="noopener" style="color:#fff">Zoek op YouTube ↗</a> · <a href="https://open.spotify.com/search/${encodeURIComponent(SONGS[cur][0]+" "+SONGS[cur][1])}" target="_blank" rel="noopener" style="color:#fff">Open in Spotify ↗</a></span>${spOn()?`<div class="spn">Spotify: ${esc(SPC.uris[spKey(SONGS[cur][0],SONGS[cur][1])]?.n||"wordt gezocht…")} · <a href="#" id="sppick" style="color:#fff">ander nummer kiezen</a></div>`:""}`}
+  `<span class="tag">${SONGS[cur][2]==="m"?"Meezinger":"Kerstnummer"}${SONGS[cur][3]?` · ${SONGS[cur][3]}`:""}</span><div class="n">Nummer ${L.pos+1} van ${SONGS.length}</div><div class="t">${esc(SONGS[cur][0])}</div><div class="a">${esc(SONGS[cur][1])}</div><span style="margin-top:10px;font-size:14px"><a href="${yt(cur)}" target="_blank" rel="noopener" style="color:#fff">Zoek op YouTube ↗</a> · <a href="https://open.spotify.com/search/${encodeURIComponent(SONGS[cur][0]+" "+SONGS[cur][1])}" target="_blank" rel="noopener" style="color:#fff">Open in Spotify ↗</a></span>${spOn()?`<div class="spn">Spotify: ${esc(SPC.uris[spKey(SONGS[cur][0],SONGS[cur][1])]?.n||"wordt gezocht…")} · <a href="#" id="sppick" style="color:#fff">ander nummer kiezen</a></div>`:""}`}
   <div class="bar"><i id="bar"></i></div><div class="small" id="secs" style="margin-top:8px;opacity:.9">Speel elk nummer ongeveer 30 seconden.</div></div>
  <div class="panel" style="display:grid;gap:18px;align-content:start">
   <div class="row"><button id="next" ${L.pos>=39?"disabled":""}>Volgend nummer</button><button class="ghost" id="prev" ${L.pos<0?"disabled":""}>Vorige</button>${spOn()&&cur!=null?`<button class="ghost" id="spcur">▶ Speel op Spotify</button>`:""}</div>
@@ -1014,7 +1024,7 @@ function paneSpelen(){
  </div></div>
  <div class="extras" id="extras"></div>
  <h2 style="margin-top:36px">Afspeellijst</h2>
- <div class="row" style="margin:-4px 0 14px"><span class="small muted">${L.pos+1} van 40 gedraaid</span>${sm("reset","Terug naar begin")}${sm("shuf","Nieuwe volgorde")}</div>
+ <div class="row" style="margin:-4px 0 14px"><span class="small muted">${L.pos+1} van ${SONGS.length} gedraaid</span>${sm("reset","Terug naar begin")}${sm("shuf","Nieuwe volgorde")}</div>
  <ol class="pl">${L.order.map((s,i)=>`<li class="${i<L.pos?"done":i===L.pos?"cur":""}"><b>${i+1}</b><span class="tt">${esc(SONGS[s][0])} <span class="muted">– ${esc(SONGS[s][1])}</span></span><span class="kind ${SONGS[s][2]}">${SONGS[s][2]==="m"?"meezinger":"kerst"}</span><a href="${yt(s)}" target="_blank" rel="noopener">YouTube</a>${spOn()?`<button class="ghost" data-sp="${s}" style="min-height:30px;padding:2px 10px;font-size:13px" aria-label="Speel op Spotify">▶</button>`:""}</li>`).join("")}</ol>`;
  $("#next").onclick=()=>{L.pos++;L.started=Date.now();
   if(L.live.phase==="reveal")L.live={q:-1,phase:"idle"};
@@ -1102,7 +1112,7 @@ function drawExtras(){
  const cur=L.pos>=0?L.order[L.pos]:null,Y=L.yr,S=L.sing;
  const opts=CARDS.map((_,c)=>`<option value="${c}">Kaart ${c+1} · ${esc(name(c))}</option>`).join("");
  let yh,sh;
- if(!Y)yh=`<h3>Raad het jaar</h3><p class="small muted">Stuur na het nummer de vraag “In welk jaar kwam dit uit?” naar alle telefoons. Wie het dichtst zit, krijgt een bonusvakje.</p>${cur==null?`<p class="small muted">Speel eerst een nummer.</p>`:`<div class="row"><label for="yy" class="small">Jaar</label><input id="yy" class="num" inputmode="numeric" value="${SONGS[cur][3]}" style="width:6em"><button id="ysend">Stuur vraag</button></div>`}`;
+ if(!Y)yh=`<h3>Raad het jaar</h3><p class="small muted">Stuur na het nummer de vraag “In welk jaar kwam dit uit?” naar alle telefoons. Wie het dichtst zit, krijgt een bonusvakje.</p>${cur==null?`<p class="small muted">Speel eerst een nummer.</p>`:`<div class="row"><label for="yy" class="small">Jaar</label><input id="yy" class="num" inputmode="numeric" value="${SONGS[cur][3]||""}" placeholder="jaar" style="width:6em"><button id="ysend">Stuur vraag</button></div>`}`;
  else{
   const w=Y.ph==="reveal"?yrWinners():[],ans=Object.entries(Y.ans).sort((a,b)=>Math.abs(a[1]-Y.y)-Math.abs(b[1]-Y.y));
   yh=`<h3>Raad het jaar · ${esc(SONGS[Y.s][0])}</h3><p class="small" style="margin:0">Juiste jaar: <b class="goldt">${Y.y}</b> · ${ans.length} van ${NP} gegokt</p>
