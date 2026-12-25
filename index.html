@@ -479,6 +479,7 @@ L.bonus=L.bonus||{};
 L.claims=L.claims||[];
 L.ack=L.ack||{};
 L.yr=L.yr||null;
+L.fin=L.fin||{t:"Hoeveel seconden duurt ‘All I Want for Christmas Is You’ van Mariah Carey?",a:"241",u:"seconden",x:"4 minuten en 1 seconde."};
 L.sing=L.sing||null;
 L.away=L.away||{};
 L.custom=Array.isArray(L.custom)?L.custom:[];
@@ -521,7 +522,7 @@ function liveState(){
   qwin:rev?closest(L.guess.map(g=>num(g[q])),Q.a):[],
   jokers:L.jokSet,bon:L.bonus,
   song:{p:L.pos,st:L.started},round:L.round,
-  yr:L.yr?{id:L.yr.id,ph:L.yr.ph,y:L.yr.ph==="reveal"?L.yr.y:null,win:L.yr.ph==="reveal"?yrWinners():[],cnt:Object.keys(L.yr.ans).length}:null,
+  yr:L.yr?{id:L.yr.id,ph:L.yr.ph,fin:!!L.yr.fin,t:L.yr.t||"",u:L.yr.u||"",y:L.yr.ph==="reveal"?L.yr.y:null,win:L.yr.ph==="reveal"?yrWinners():[],cnt:Object.keys(L.yr.ans).length}:null,
   sing:L.sing?{id:L.sing.id,ph:L.sing.ph,win:L.sing.win??null}:null,
   fx:L.fx&&Date.now()-L.fx.id<15000?L.fx:null,
   quiz:L.qz.st?{id:L.qz.st.id,i:L.qz.st.i,mode:L.qz.st.mode||"tt",until:L.qz.st.until||0,n:qzList(L.qz.st).length,ph:L.qz.st.ph,cur:L.qz.st.cur,order:L.qz.st.order,out:L.qz.st.out,win:L.qz.st.win,ti:L.qz.st.ph==="reveal"?qzSong(L.qz.st)[0]:"",ar:L.qz.st.ph==="reveal"?qzSong(L.qz.st)[1]:""}:null,
@@ -917,9 +918,11 @@ function renderLive(){
  if(d.sing?.ph==="open")parts.push(`<div class="sing"><div class="serif">Zing mee!</div><p style="margin:8px 0 0">Iedereen zingen! De muziek staat even stil: zing samen het volgende stuk.</p></div>`);
  if(d.yr){
   const mine=PS.yr?.id===d.yr.id?PS.yr.v:null;
-  parts.push(`<div class="live"><h3>Raad het jaar</h3><div class="q">In welk jaar kwam het nummer dat net speelde uit?</div>${
-   d.yr.ph==="reveal"?`<div class="meta">Het juiste jaar</div><div class="big num">${esc(d.yr.y)}</div><p style="margin:10px 0 0">Jouw gok: <b>${mine??"geen"}</b>${d.yr.win.includes(myCard)?" · <b>jij wint een bonusvakje!</b>":""}</p>`:
-   mine!=null?`<div class="meta">Jouw gok is bevestigd</div><div class="big num">${mine}</div>`:
+  const F=d.yr.fin,U=F&&d.yr.u?" "+esc(d.yr.u):"";
+  parts.push(`<div class="live"><h3>${F?"🎁 Vraag voor het grootste cadeau":"Raad het jaar"}</h3><div class="q">${F?esc(d.yr.t):"In welk jaar kwam het nummer dat net speelde uit?"}</div>${
+   d.yr.ph==="reveal"?`<div class="meta">${F?"Het juiste antwoord":"Het juiste jaar"}</div><div class="big num">${F?fmt(d.yr.y):esc(d.yr.y)}${U}</div><p style="margin:10px 0 0">Jouw ${F?"antwoord":"gok"}: <b>${mine!=null?(F?fmt(mine):mine)+U:"geen"}</b>${d.yr.win.includes(myCard)?(F?" · <b>jij wint het grootste cadeau! 🎁</b>":" · <b>jij wint een bonusvakje!</b>"):""}</p>`:
+   mine!=null?`<div class="meta">Jouw ${F?"antwoord":"gok"} is bevestigd</div><div class="big num">${F?fmt(mine):mine}${U}</div>`:
+   F?`<form id="yf" class="row"><input id="yi" inputmode="decimal" autocomplete="off" placeholder="Jouw antwoord" style="flex:1 1 160px;width:auto" aria-label="Jouw antwoord"><button>Bevestig</button></form><p class="meta" style="margin:8px 0 0">${d.yr.u?`In ${esc(d.yr.u)}. `:""}Je hebt maar één kans!</p>`:
    `<form id="yf" class="row"><input id="yi" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="Bijv. 1984" style="flex:1 1 140px;width:auto" aria-label="Jaar"><button>Bevestig</button></form>`}</div>`);
  }
  if(q>=0&&d.phase!=="idle"){
@@ -937,7 +940,9 @@ function renderLive(){
  const bz=$("#qbz");
  if(bz)bz.onclick=()=>{PS.buzz=d.quiz.id;savePS();pushPresence();try{navigator.vibrate?.(80)}catch(e){}renderLive()};
  const yf=$("#yf");
- if(yf)yf.onsubmit=e=>{e.preventDefault();const v=num($("#yi").value);if(v==null||v<1000||v>2100){toast("Vul een jaartal in");return}
+ if(yf)yf.onsubmit=e=>{e.preventDefault();const v=num($("#yi").value);
+  if(d.yr.fin){if(v==null){toast("Vul een getal in");return}ask(`Je antwoord ${fmt(v)}${d.yr.u?" "+d.yr.u:""} bevestigen? Je kunt het daarna niet meer wijzigen.`,()=>{PS.yr={id:d.yr.id,v};savePS();pushPresence();renderLive();toast("Bevestigd")});return}
+  if(v==null||v<1000||v>2100){toast("Vul een jaartal in");return}
   PS.yr={id:d.yr.id,v};savePS();pushPresence();renderLive();toast("Bevestigd")};
 }
 
@@ -962,6 +967,8 @@ function drawTV(){
   mid=Z.ph==="play"?`${k}<div class="h">Luister goed…</div><div class="s">Zodra de muziek stopt: druk op je telefoon en zing verder!</div>`:Z.ph==="reveal"?`${k}<div class="h2">${esc(Z.ti)}</div><div class="s">${esc(Z.ar)}</div><div class="h gold" style="font-size:clamp(30px,5vw,64px)">${Z.win!=null?`Goed: ${esc(nm(d,Z.win))} +1`:"Niemand had hem"}</div>`:
    Z.ph==="judge"?`${k}<div class="h gold">${esc(nm(d,Z.cur))}</div><div class="h2">${af?"zingt verder!":"was eerst! Titel en artiest?"}</div>${Z.order.length>1?`<div class="s">Daarna: ${Z.order.filter(c=>c!==Z.cur&&!Z.out.includes(c)).map(c=>esc(nm(d,c))).join(", ")||"niemand"}</div>`:""}`:
    af?`${k}<div class="h">Wie zingt verder?</div><div class="s">Druk op de knop op je telefoon</div>`:`${k}<div class="h">Wie weet het?</div><div class="s">Druk op de knop op je telefoon en noem titel én artiest</div>`}
+ else if(d.yr&&d.yr.fin&&d.yr.ph==="open")mid=`<div class="k">🎁 Vraag voor het grootste cadeau</div><div class="h2">${esc(d.yr.t)}</div><div class="s">${d.yr.cnt} van ${d.np||10} spelers hebben geantwoord</div>`;
+ else if(d.yr&&d.yr.fin)mid=`<div class="k">🎁 Vraag voor het grootste cadeau</div><div class="h2">Het juiste antwoord</div><div class="h gold num">${fmt(d.yr.y)}${d.yr.u?` <span style="font-size:.5em">${esc(d.yr.u)}</span>`:""}</div><div class="h2" style="margin-top:2vh">${d.yr.win.length?`🎉 ${d.yr.win.map(c=>esc(nm(d,c))).join(" en ")} ${d.yr.win.length>1?"winnen":"wint"} het grootste cadeau!`:"Niemand heeft geantwoord"}</div>`;
  else if(d.yr&&d.yr.ph==="open")mid=`<div class="k">Raad het jaar</div><div class="h">In welk jaar kwam dit nummer uit?</div><div class="s">${d.yr.cnt} van ${d.np||10} spelers hebben gegokt</div>`;
  else if(d.yr&&d.yr.ph==="reveal")mid=`<div class="k">Raad het jaar</div><div class="h2">Het juiste jaar</div><div class="h gold num">${esc(d.yr.y)}</div><div class="s">${d.yr.win.length?`Bonusvakje voor ${d.yr.win.map(c=>esc(nm(d,c))).join(" en ")}`:"Niemand heeft gegokt"}</div>`;
  else if(d.q>=0&&d.phase==="open")mid=`<div class="k">Schattingsvraag ${d.q+1} van ${d.n}</div><div class="h2">${esc(d.t)}</div><div class="s">${d.conf} van ${d.np||10} antwoorden binnen</div>`;
@@ -1117,16 +1124,20 @@ function drawExtras(){
  if(!Y)yh=`<h3>Raad het jaar</h3><p class="small muted">Stuur na het nummer de vraag “In welk jaar kwam dit uit?” naar alle telefoons. Wie het dichtst zit, krijgt een bonusvakje.</p>${cur==null?`<p class="small muted">Speel eerst een nummer.</p>`:`<div class="row"><label for="yy" class="small">Jaar</label><input id="yy" class="num" inputmode="numeric" value="${SONGS[cur][3]||""}" placeholder="jaar" style="width:6em"><button id="ysend">Stuur vraag</button></div>`}`;
  else{
   const w=Y.ph==="reveal"?yrWinners():[],ans=Object.entries(Y.ans).sort((a,b)=>Math.abs(a[1]-Y.y)-Math.abs(b[1]-Y.y));
-  yh=`<h3>Raad het jaar · ${esc(SONGS[Y.s][0])}</h3><p class="small" style="margin:0">Juiste jaar: <b class="goldt">${Y.y}</b> · ${ans.length} van ${NP} gegokt</p>
-  <div class="alist">${ans.map(([c,v])=>`<span class="${w.includes(+c)?"w":""}">${esc(name(+c))}: ${v}${L.away[c]?.["y"+Y.id]?` 🔍`:""}</span>`).join("")||`<span>Nog geen gokken</span>`}</div>
+  yh=(Y.fin?`<h3>🎁 Vraag voor het grootste cadeau</h3><p class="small" style="margin:0 0 4px">${esc(Y.t)}</p><p class="small" style="margin:0">Juiste antwoord: <b class="goldt">${fmt(Y.y)} ${esc(Y.u||"")}</b> · ${ans.length} van ${NP} geantwoord</p>`:`<h3>Raad het jaar · ${esc(SONGS[Y.s][0])}</h3><p class="small" style="margin:0">Juiste jaar: <b class="goldt">${Y.y}</b> · ${ans.length} van ${NP} gegokt</p>`)+`
+  <div class="alist">${ans.map(([c,v])=>`<span class="${w.includes(+c)?"w":""}">${esc(name(+c))}: ${Y.fin?fmt(v):v}${L.away[c]?.["y"+Y.id]?` 🔍`:""}</span>`).join("")||`<span>Nog geen gokken</span>`}</div>
   <div class="row">${Y.ph==="open"?`<button class="gold" id="yrev">Toon antwoord</button>${sm("ystop","Annuleren")}`:
-   `${Y.given?`<span class="ok">Bonusvakje gegeven</span>`:w.length?`<button class="gold" id="ygive">Bonusvakje voor ${w.map(c=>esc(name(c))).join(" en ")}</button>`:""}${sm("yclose","Sluiten")}`}</div>`;
+   Y.fin?`${w.length?`<span class="ok">🎁 Winnaar: ${w.map(c=>esc(name(c))).join(" en ")}</span>`:""}${sm("yclose","Sluiten")}`:`${Y.given?`<span class="ok">Bonusvakje gegeven</span>`:w.length?`<button class="gold" id="ygive">Bonusvakje voor ${w.map(c=>esc(name(c))).join(" en ")}</button>`:""}${sm("yclose","Sluiten")}`}</div>`;
  }
  if(!S)sh=`<h3>Zing mee!</h3><p class="small muted">Zet het nummer even stil en stuur “Zing mee!” naar alle telefoons en de tv. Iedereen zingt samen verder; er is geen prijs aan verbonden.</p>${cur==null?`<p class="small muted">Speel eerst een nummer.</p>`:`<button id="ssend">Zing mee! sturen</button>${SONGS[cur][2]==="m"?` <span class="small goldt">Dit is een meezinger</span>`:""}`}`;
  else sh=`<h3>Zing mee! · ${esc(SONGS[S.s][0])}</h3><p class="small">“Zing mee!” staat nu op de telefoons en de tv. Na een minuut verdwijnt het vanzelf.</p><button class="gold" id="sclose">Stoppen</button>`;
  const bon=Object.entries(L.bonus).filter(([,n])=>n>0);
  const foc=document.activeElement?.id,selS=document.activeElement?.selectionStart;
- el.innerHTML=`<div class="xbox ${Y?"act":""}">${yh}</div><div class="xbox ${S?"act":""}">${sh}</div>
+ const F=L.fin,fh=Y?"":`<div class="xbox"><h3>🎁 Vraag voor het grootste cadeau</h3><p class="small muted" style="margin:0 0 6px">Eén vraag naar alle telefoons. Wie het dichtst bij zit, wint het grootste cadeau.</p>
+  <label class="small" for="fint">Vraag</label><textarea id="fint" rows="2" maxlength="200" style="width:100%;padding:9px 12px;border-radius:10px;border:1px solid #ffffff2e;background:var(--deep);color:var(--ink);font:inherit">${esc(F.t)}</textarea>
+  <div class="row" style="margin-top:8px"><label class="small" for="fina">Antwoord</label><input id="fina" class="num" inputmode="decimal" value="${esc(F.a)}" style="width:8em"><label class="small" for="finu">Eenheid</label><input id="finu" value="${esc(F.u)}" style="width:8em"></div>
+  <div class="row" style="margin-top:8px"><button class="gold" id="finsend">Stuur vraag</button></div></div>`;
+ el.innerHTML=`<div class="xbox ${Y?"act":""}">${yh}</div>${fh}<div class="xbox ${S?"act":""}">${sh}</div>
  <div class="xbox"><h3>💡 Weetje</h3>${cur==null?`<p class="small muted">Speel eerst een nummer.</p>`:`<p class="small muted" style="margin:0 0 6px">Over “${esc(SONGS[cur][0])}”. Pas de tekst gerust aan.</p><textarea id="tipt" rows="3" maxlength="300" style="width:100%;min-height:80px;padding:9px 12px;border-radius:10px;border:1px solid #ffffff2e;background:var(--deep);color:var(--ink);font:inherit">${esc(L.tips[cur]??TIPS[cur]??"")}</textarea>
   <div class="row" style="margin-top:8px"><button id="tipgo">Stuur naar tv</button><label class="row small" style="gap:6px"><input type="checkbox" id="tipti" style="width:20px;min-height:20px" ${L.tipNoTitle?"":"checked"}>Met titel</label></div>`}</div>
  <div class="xbox"><h3>Verrassing!</h3><p class="small muted">Een willekeurig grappig filmpje met Robi of Pico op de tv en alle telefoons.</p><button id="fxgo">Verrassing!</button>${L.fx?` <span class="small muted">Laatste: ${esc(L.fx.t!=null?"Eigen verrassing":FUN[L.fx.k]?.n||"")}</span>`:""}</div>
@@ -1139,6 +1150,10 @@ function drawExtras(){
  <div class="xbox"><h3>Bonusvakjes gegeven</h3>${bon.length?`<div class="alist">${bon.map(([c,n])=>`<span>${esc(name(+c))}: ${n}</span>`).join("")}</div>`:`<p class="small muted">Nog geen bonusvakjes.</p>`}<p class="small muted" style="margin:0">Spelers zetten een bonusvakje zelf in op hun kaart; bij het controleren tik jij dat vakje aan.</p></div>`;
  const on=(id,f)=>{const e=$("#"+id);if(e)e.onclick=f};
  const upd=()=>{saveL();broadcast();drawExtras();drawMeter()};
+ const ft=$("#fint"),fa=$("#fina"),fu=$("#finu");
+ if(ft){ft.oninput=()=>{F.t=ft.value;saveL()};fa.oninput=()=>{F.a=fa.value;saveL()};fu.oninput=()=>{F.u=fu.value;saveL()}}
+ on("finsend",()=>{const a=num(F.a);if(!F.t.trim()){toast("Typ eerst een vraag");return}if(a==null){toast("Vul het antwoord in als getal");return}
+  ask("Vraag voor het grootste cadeau nu naar alle telefoons sturen?",()=>{L.sing=null;L.yr={id:Date.now(),s:null,y:a,ph:"open",ans:{},fin:true,t:F.t.trim(),u:F.u.trim()};upd()})});
  on("ysend",()=>{const y=num($("#yy").value);if(y==null){toast("Vul het jaar in");return}L.yr={id:Date.now(),s:cur,y,ph:"open",ans:{}};upd()});
  on("yrev",()=>{L.yr.ph="reveal";upd()});
  on("ystop",()=>{L.yr=null;upd()});
