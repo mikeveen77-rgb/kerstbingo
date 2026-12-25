@@ -299,7 +299,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
 <body>
 <header class="top"><div class="wrap"><a class="brand" href="#"><span class="ico" id="bico"></span>Kerstbingo <span class="muted" style="font-weight:600">met Robi &amp; Pico</span></a><span class="chip" id="conn"><i></i><span>Offline</span></span></div></header>
 <main><div class="wrap" id="app"><p>Kerstbingo laden…</p></div></main>
-<footer><div class="wrap">Kerstbingo met Robi &amp; Pico · Studio Robi Entertainment · 50 nummers</div></footer>
+<footer><div class="wrap">Kerstbingo met Robi &amp; Pico · Studio Robi Entertainment </div></footer>
 <div class="toast" id="toast" role="status"></div>
 <div class="dlg" id="dlg"><div class="panel"><p id="dlgText"></p><div class="row"><button id="dlgYes">Ja</button><button class="ghost" id="dlgNo">Annuleren</button></div></div></div>
 
@@ -518,7 +518,7 @@ function liveState(){
   conf:q>=0?L.guess.filter(g=>g[q]!=="").length:0,
   qwin:rev?closest(L.guess.map(g=>num(g[q])),Q.a):[],
   jokers:L.jokSet,bon:L.bonus,
-  song:{p:L.pos,tot:SONGS.length,st:L.started},round:L.round,
+  song:{p:L.pos,st:L.started},round:L.round,
   yr:L.yr?{id:L.yr.id,ph:L.yr.ph,y:L.yr.ph==="reveal"?L.yr.y:null,win:L.yr.ph==="reveal"?yrWinners():[],cnt:Object.keys(L.yr.ans).length}:null,
   sing:L.sing?{id:L.sing.id,ph:L.sing.ph,win:L.sing.win??null}:null,
   fx:L.fx&&Date.now()-L.fx.id<15000?L.fx:null,
@@ -608,7 +608,7 @@ function viewStart(){
  <p class="lead">Robi en Pico draaien de leukste kerstnummers en meezingers. Herken ze, streep ze weg en druk op <b>“Ho ho ho!”</b> zodra je rij vol is.</p>
  <form class="join" id="f"><input id="code" autocomplete="off" maxlength="9" placeholder="CODE" aria-label="Jouw spelerscode"><button>Open mijn kaart</button></form>
  <p class="small muted" style="margin-top:10px">Je code staat op het briefje van de spelleider.</p>
- <div class="facts"><div><b>${SONGS.length}</b><span>nummers</span></div><div><b>3</b><span>rondes</span></div><div><b>2</b><span>jokers te winnen</span></div></div>
+ <div class="facts"><div><b>3</b><span>rondes</span></div><div><b>2</b><span>jokers te winnen</span></div></div>
  <p class="small" style="margin-top:28px"><a href="#spelleider">Spelleider</a> · <a href="#scherm">Tv-scherm</a></p></div>
  <div class="art">${ART}</div></section>`;
  $("#f").onsubmit=e=>{e.preventDefault();const c=resolveCode($("#code").value);if(c)location.hash="k-"+c;else toast("Deze code ken ik niet")};
@@ -964,11 +964,11 @@ function drawTV(){
  else if(d.yr&&d.yr.ph==="reveal")mid=`<div class="k">Raad het jaar</div><div class="h2">Het juiste jaar</div><div class="h gold num">${esc(d.yr.y)}</div><div class="s">${d.yr.win.length?`Bonusvakje voor ${d.yr.win.map(c=>esc(nm(d,c))).join(" en ")}`:"Niemand heeft gegokt"}</div>`;
  else if(d.q>=0&&d.phase==="open")mid=`<div class="k">Schattingsvraag ${d.q+1} van ${d.n}</div><div class="h2">${esc(d.t)}</div><div class="s">${d.conf} van ${d.np||10} antwoorden binnen</div>`;
  else if(d.q>=0&&d.phase==="reveal")mid=`<div class="k">Schattingsvraag ${d.q+1} van ${d.n}</div><div class="s">${esc(d.t)}</div><div class="h gold num">${fmt(d.a)} ${esc(d.u)}</div><div class="s">${esc(d.x||"")}</div><div class="s">${d.qwin.length?`Dichtst bij: <b>${d.qwin.map(c=>esc(nm(d,c))).join(" en ")}</b>`:""}</div>`;
- else if(d.song.p>=0)mid=`<div class="k">Ronde ${d.round+1} · ${ROUNDS[d.round]}</div><div class="h">Nummer ${d.song.p+1} <span class="muted">van ${d.song.tot}</span></div><div class="bar"><i id="tvbar"></i></div><div class="s" id="tvsec"></div>${d.close.length?`<div class="s">${tension(d)}</div>`:""}`;
+ else if(d.song.p>=0)mid=`<div class="k">Ronde ${d.round+1} · ${ROUNDS[d.round]}</div><div class="h">Nummer ${d.song.p+1}</div>${d.close.length?`<div class="s">${tension(d)}</div>`:""}`;
  else mid=`<div class="k">Ronde ${d.round+1} · ${ROUNDS[d.round]}</div><div class="h">Kerst<span class="gold">bingo</span></div><div class="s">We beginnen zo.</div>`;
  el.innerHTML=`<div class="tb"><span class="brand">${ROBI_FACE(44)} Kerstbingo <span class="muted" style="font-weight:600">met Robi &amp; Pico</span></span><span class="chip ${room&&connected?"on":""}"><i></i>${room&&connected?"Live":"Offline"}</span></div>
  <div class="mid">${d?.claims?.length?`<div class="alert">Ho ho ho! ${d.claims.map(c=>`Kaart ${c+1} · ${esc(nm(d,c))}`).join(", ")}</div>`:""}${mid}</div>
- ${d?.sing?.ph==="open"?"":`<div class="mascots">${MASCOTS}</div>`}<div class="foot"><span>${d&&d.song.p>=0?`${d.song.p+1} van ${d.song.tot||50} nummers gedraaid`:""}</span><span>Rij vol? Druk op Ho ho ho! op je telefoon</span></div>`;
+ ${d?.sing?.ph==="open"?"":`<div class="mascots">${MASCOTS}</div>`}<div class="foot"><span></span><span>Rij vol? Druk op Ho ho ho! op je telefoon</span></div>`;
  tickTV();
 }
 function tension(d){
@@ -1277,7 +1277,7 @@ function paneSpelers(){
 function paneRegels(){
  $("#pane").innerHTML=`<div class="now"><div class="panel rules"><h2>Spelregels</h2><ol>
  <li><b>Schattingsronde.</b> De spelleider stuurt tien vragen één voor één. Iedereen bevestigt een getal. De twee spelers die het dichtst zitten, krijgen een joker.</li>
- <li>De spelleider speelt elk nummer ongeveer 30 seconden af: kerstnummers en meezingers door elkaar.</li>
+ <li>De spelleider speelt de nummers kort af: kerstnummers en meezingers door elkaar.</li>
  <li>Staat de titel op je kaart? Streep hem weg. Het middenvak 🎄 is gratis.</li>
  <li>Ronde 1: één volle rij (horizontaal, verticaal of diagonaal). Ronde 2: twee volle rijen. Ronde 3: volle kaart.</li>
  <li>Bingo? Druk op <b>Ho ho ho!</b> op je telefoon (of roep het). Wie als eerste drukt, wordt als eerste gecontroleerd.</li>
