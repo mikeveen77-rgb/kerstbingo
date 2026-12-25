@@ -307,6 +307,8 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
 {
 /* ===== Gegevens ===== */
 /* [titel, artiest, soort (k = kerstnummer, m = meezinger), jaar van uitbrengen] */
+// Arnhems trots (39) nooit op een kaart, Nijmegen (38) op elke kaart
+var NEVER=39,ALWAYS=38;
 const SONGS=[
  ["Stiekem gedanst", "", "m", null],
  ["Acid Rain", "", "m", null],
@@ -347,7 +349,7 @@ const SONGS=[
  ["Wackelkontakt", "Oimara", "m", 2024],
  ["Ich verkaufe meinen Körper", "", "m", null],
  ["Nijmegen", "", "m", null],
- ["Ernems trots", "", "m", null],
+ ["Arnhems trots", "", "m", null],
  ["Last Christmas", "Wham!", "k", 1984],
  ["Rockin' Around the Christmas Tree", "Brenda Lee", "k", 1958],
  ["Piano Man", "Billy Joel", "m", 1973],
@@ -360,7 +362,7 @@ const SONGS=[
  ["Sultans of Swing", "Dire Straits", "m", 1978]];
 /* 10 kaarten van 24 nummers (middenvak gratis). Elk nummer staat op precies 6 kaarten. */
 const CARDS0=makeCards(2512,10);
-const ORDER=[45,12,36,1,33,24,8,22,44,38,18,10,49,9,16,29,31,26,13,4,11,27,39,15,32,5,34,6,25,3,42,35,43,0,19,20,21,37,28,48,14,2,17,41,40,30,23,7,47,46];
+const ORDER=[39,38,45,12,36,1,33,24,8,22,44,18,10,49,9,16,29,31,26,13,4,11,27,15,32,5,34,6,25,3,42,35,43,0,19,20,21,37,28,48,14,2,17,41,40,30,23,7,47,46];
 const CODES0=["7XZ33","QQHTE","9FQJU","RET6L","QJWM2","HBKFR","GDYL9","XTNJK","LXHGH","F6XCN"];
 const JOKERS=["TL44X","LUVQF","JLJKV","GJY3D","L6S97","ZGJ3B","8M8P8","EC93T","54ZAN","EGZEG"];
 const PIN="2512";
@@ -374,7 +376,7 @@ function makeCards(seed,n){
  for(let c=0;c<n;c++){
   let best=null,bs=1e9;
   for(let k=0;k<60;k++){
-   const pick=[...Array(SONGS.length).keys()].map(i=>[use[i]+R()*0.999,i]).sort((x,y)=>x[0]-y[0]).slice(0,24).map(x=>x[1]);
+   const pick=[ALWAYS,...[...Array(SONGS.length).keys()].filter(i=>i!==ALWAYS&&i!==NEVER).map(i=>[use[i]+R()*0.999,i]).sort((x,y)=>x[0]-y[0]).slice(0,23).map(x=>x[1])];
    const set=new Set(pick);let mx=0;for(const o of cards){let ov=0;for(const v of o)if(set.has(v))ov++;if(ov>mx)mx=ov}
    if(mx<bs){bs=mx;best=pick}
   }
@@ -458,7 +460,7 @@ const L=load("kb-leider",{});
 setGame(L.gkey||"");
 const fitL=()=>{const nq=QDEF.length;L.names=Array.from({length:NP},(_,i)=>(L.names||[])[i]||"");L.guess=Array.from({length:NP},(_,i)=>{const g=(L.guess||[])[i]||[];return Array.from({length:Math.max(nq,(L.qs||[]).length)},(_,q)=>g[q]??"")})};
 fitL();
-if(L.sv!==50){Object.assign(L,{sv:50,order:ORDER,pos:-1,round:0,started:0,extra:{},pex:{},bonus:{},claims:[],ack:{},jokSet:[],away:{},yr:null,sing:null,fx:null,tips:{},qs:null,qstate:null,guess:null,live:null});fitL();}
+if(L.sv!==51){Object.assign(L,{sv:51,order:ORDER,pos:-1,round:0,started:0,extra:{},pex:{},bonus:{},claims:[],ack:{},jokSet:[],away:{},yr:null,sing:null,fx:null,tips:{},qs:null,qstate:null,guess:null,live:null});fitL();}
 L.order=L.order||ORDER;
 L.pos=L.pos??-1;
 L.round=L.round??0;
@@ -842,7 +844,7 @@ function viewPlayer(raw){
  const code=resolveCode(raw),c=code?CODES.indexOf(code):-1;
  if(c<0){app.innerHTML=`<div class="panel"><h2>Kaart niet gevonden</h2><p><a href="#">Terug naar de start</a></p></div>`;return}
  myCard=c;jMode=false;liveKey="";
- PS=load("kb-k-"+code,{});if(PS.sv!==50)PS={sv:50};PS.on=PS.on||Array(25).fill(false);PS.on[12]=true;PS.a=PS.a||{};PS.extra=PS.extra||[];
+ PS=load("kb-k-"+code,{});if(PS.sv!==51)PS={sv:51};PS.on=PS.on||Array(25).fill(false);PS.on[12]=true;PS.a=PS.a||{};PS.extra=PS.extra||[];
  if(PS.jUsed!=null){if(!PS.extra.includes(PS.jUsed))PS.extra.push(PS.jUsed);delete PS.jUsed}
  app.innerHTML=`<div class="player"><div id="pcard"></div><div class="side"><div id="pclaim"></div><div id="plive"></div><div id="pmsg"></div><div class="panel" id="pjok"></div>
  <div class="panel small"><h3>Zo werkt het</h3><p>Hoor je een nummer van je kaart? Tik erop om het weg te strepen; nog eens tikken maakt het ongedaan. Rondes: 1 rij → 2 rijen → volle kaart. Een rij mag horizontaal, verticaal of diagonaal. Rij vol? Druk op <b>Ho ho ho!</b></p><p class="muted" style="margin:0">Je kaart wordt op dit toestel bewaard. <a href="#">Andere code</a></p></div></div></div>`;
